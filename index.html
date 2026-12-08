@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>د. منذر محمود</title>
+<meta name="claude:search" content="Personal website of Dr. Monthr Mahmood, a capacity building and youth empowerment trainer. Browse articles, events with seat registration, a photo gallery, videos, a daily quote and breaking news, then book a session or get in touch. Dark glass design with red laser lines in Arabic and English, with an admin dashboard.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#050506;--txt:#f6eeee;--mut:#ab9c9f;--glass:rgba(10,10,12,.72);--glass2:rgba(22,22,26,.86);--bd:#17171b;--sh:0 10px 40px rgba(0,0,0,.65);--a1:#ff1f3d;--a2:#ff6b5a;--a3:#c4001d;
@@ -24,7 +25,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wrap{max-width:1150px;margin:auto;padding:0 18px}
 .mi{width:16px;height:16px;vertical-align:-3px;stroke:#ff2d4a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline-start:14px;z-index:70;width:54px;max-height:54px;overflow:hidden;border-radius:20px;transition:width .55s cubic-bezier(.2,.8,.2,1),max-height .55s cubic-bezier(.2,.8,.2,1),transform .4s,background .4s,box-shadow .4s;-webkit-transform:translateZ(0);transform:translateZ(0)}
-.menu.open{width:270px;max-height:470px}
+.menu.open{width:270px;max-height:min(600px,calc(100vh - env(safe-area-inset-top,0px) - 24px));max-height:min(600px,calc(100dvh - env(safe-area-inset-top,0px) - 24px))}
+.menu.open .ml{max-height:calc(min(600px,100vh - env(safe-area-inset-top,0px) - 24px) - 54px);max-height:calc(min(600px,100dvh - env(safe-area-inset-top,0px) - 24px) - 54px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px}
 .menu.sc:not(.open){background:rgba(10,10,12,.5);transform:scale(.9);box-shadow:none}
 [dir=rtl] .menu{transform-origin:top right}[dir=ltr] .menu{transform-origin:top left}
 .mh{display:flex;align-items:center;gap:6px;height:54px;padding:0 7px}
@@ -51,8 +53,13 @@ h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.45;font-weight:800}
 .sub{color:var(--mut);font-size:1.12rem;margin:18px 0 28px;max-width:560px}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .card3d{padding:30px;text-align:center;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .15s}
-.avatar{width:150px;height:150px;border-radius:50%;margin:0;display:grid;place-items:center;font-size:2.4rem;font-weight:800;color:#fff;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a1));animation:sp 8s linear infinite;position:relative}
-.avatar span{position:absolute;inset:5px;border-radius:50%;background:var(--bg);display:grid;place-items:center;animation:sp 8s linear infinite reverse;color:var(--txt);overflow:hidden}
+.avatar{width:150px;height:150px;border-radius:50%;margin:0;display:grid;place-items:center;font-size:2.4rem;font-weight:800;color:#fff;position:relative}.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a1));animation:sp 8s linear infinite}
+.avatar span{position:absolute;inset:5px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--txt);overflow:hidden;z-index:1;transform:translateZ(0)}
+.avatar span::before,.avatar span::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,80,100,.8);box-shadow:0 0 14px rgba(255,31,61,.45),inset 0 0 14px rgba(255,31,61,.35);pointer-events:none;opacity:0;z-index:0;animation:wv 4.2s ease-in-out infinite}
+.avatar span::after{animation-delay:-2.1s}
+.avatar span img{position:relative;z-index:2;width:78%;height:78%;border:2px solid rgba(255,45,74,.6);box-shadow:0 0 18px rgba(255,31,61,.4)}
+@keyframes wv{0%{transform:scale(.78);opacity:0}50%{transform:scale(.99);opacity:.85}100%{transform:scale(.78);opacity:0}}
+@media(prefers-reduced-motion:reduce){.avatar::before,.avatar span::before,.avatar span::after{animation:none}}
 @keyframes sp{to{transform:rotate(360deg)}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
 @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
@@ -160,7 +167,7 @@ th,td{padding:11px;text-align:start;border-bottom:1px solid var(--bd);font-size:
 @media(max-width:640px){.mas.six{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,150px)}.mas.six .gw:nth-child(n){grid-column:auto;grid-row:auto}}
 .bn{display:flex;align-items:center;gap:12px;padding:8px 10px;margin:0 0 18px;border-radius:999px}.bn[hidden]{display:none}
 .bnl{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--a1),var(--a3));color:#fff;padding:6px 16px;border-radius:999px;font-weight:800;flex:none;box-shadow:0 0 18px rgba(255,31,61,.6)}
-.bnl i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blk 1s infinite}@keyframes blk{50%{opacity:.2}}
+.bnl i{width:9px;height:9px;border-radius:50%;background:#fff}
 .bnw{position:relative;overflow:hidden;flex:1;height:30px;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .bnt{position:absolute;top:0;left:100%;white-space:nowrap;line-height:30px;animation:mq 30s linear infinite}.bnw:hover .bnt{animation-play-state:paused}
 @keyframes mq{to{left:0;transform:translateX(-100%)}}
@@ -176,7 +183,7 @@ th,td{padding:11px;text-align:start;border-bottom:1px solid var(--bd);font-size:
 .bnl::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #ff1f3d;animation:rip 1.8s ease-out infinite;z-index:-1;pointer-events:none}
 .bnl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:250% 100%;animation:shn 2.6s linear infinite;pointer-events:none}
 .bnl b{position:relative;z-index:1;text-shadow:0 0 10px rgba(255,255,255,.85);animation:glw 1.8s ease-in-out infinite}
-.bnl i{position:relative;animation:none}
+.bnl i{position:relative}
 .bnl i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #fff;animation:rip2 1.2s ease-out infinite}
 @keyframes hb{0%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1)}42%{transform:scale(1.045)}70%{transform:scale(1)}}
 @keyframes rip{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.4,1.7);opacity:0}}
@@ -185,6 +192,34 @@ th,td{padding:11px;text-align:start;border-bottom:1px solid var(--bd);font-size:
 @keyframes glw{50%{text-shadow:0 0 18px #fff,0 0 30px rgba(255,31,61,.95)}}
 .bnl:hover{animation-duration:.9s;filter:brightness(1.18)}.bnl:hover::before{animation-duration:.9s}.bnl:active{transform:scale(.94)}
 @media(prefers-reduced-motion:reduce){.bnl,.bnl::before,.bnl::after,.bnl b,.bnl i::after{animation:none}}
+.rgw{margin-top:8px}.rg{padding:7px 20px;font-size:.88rem}.rg[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}.rgw small{color:var(--mut)}
+.lst svg{color:#ff2d4a;vertical-align:-3px}
+.shr{margin-bottom:18px}.shl{color:var(--mut);margin:0 0 8px;font-size:.9rem}.shb{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:#000;color:var(--txt);display:grid;place-items:center;cursor:pointer;transition:.3s;text-decoration:none}.shb:hover{background:var(--a1);color:#fff;transform:translateY(-3px)}
+.qod{padding:32px 26px 30px;text-align:center;overflow:hidden}
+.qml{position:absolute;top:12px;inset-inline-start:18px;color:rgba(255,31,61,.22)}
+.qh{color:#ff6b7d;font-weight:700;letter-spacing:.5px;margin-bottom:12px}
+.qt{font-size:clamp(1.15rem,3.4vw,1.7rem);font-weight:700;line-height:1.7;margin:0 auto 10px;max-width:780px}
+.qt span{display:inline-block;opacity:0;transform:translateY(12px)}.qod.in .qt span{animation:qw .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes qw{to{opacity:1;transform:none}}
+.qod small{color:var(--mut)}
+.qod .qa{display:block;margin-top:2px}.qod .qa:empty{display:none}
+.qod.fs-s .qt{font-size:clamp(1rem,2.8vw,1.3rem)}.qod.fs-l .qt{font-size:clamp(1.4rem,4.6vw,2.3rem)}
+.qod.na .qt span,.qod.na.in .qt span{opacity:1!important;transform:none!important;animation:none!important}
+.qbd{font-size:.75rem;color:var(--mut);border:1px solid #2a2a30;border-radius:99px;padding:1px 9px;margin-inline-start:6px;white-space:nowrap}.qbd.hot{color:#ff6b7d;border-color:#ff1f3d}
+.qrow{flex-wrap:wrap}.qrow .qtx{flex:1;min-width:200px}.qcard{padding:18px;margin-bottom:16px}
+.qod::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#ff1f3d,transparent);animation:qb 4s ease-in-out infinite}
+@keyframes qb{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.qt span{opacity:1;transform:none;animation:none!important}}
+.vc2{padding:0;cursor:pointer;overflow:hidden;transition:.3s}.vc2:hover{transform:translateY(-8px)}
+.vposter{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 30% 25%,rgba(255,31,61,.5),transparent 60%),radial-gradient(circle at 80% 90%,rgba(196,0,29,.4),transparent 55%),#09090c}
+.vposter .pp{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a3));box-shadow:0 0 0 0 rgba(255,31,61,.6);animation:ppl 2s infinite;transition:transform .3s}
+.pp svg{fill:currentColor;margin-inline-start:4px}
+@keyframes ppl{70%{box-shadow:0 0 0 22px rgba(255,31,61,0)}100%{box-shadow:0 0 0 0 rgba(255,31,61,0)}}
+.vc2:hover .pp{transform:scale(1.12)}
+.vln{position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,transparent,#ff1f3d,#fff,transparent);animation:vsc 3.5s linear infinite}@keyframes vsc{to{top:100%}}
+.vc2 .bd{padding:18px 22px 22px}.vc2 h3{margin-bottom:4px}.vc2 p{color:var(--mut);font-size:.95rem}
+#vdp{border-radius:18px;overflow:hidden;margin-top:12px}#vdp iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+a.btn{text-decoration:none;display:inline-block;text-align:center}
 </style>
 </head>
 <body>
@@ -204,6 +239,8 @@ th,td{padding:11px;text-align:start;border-bottom:1px solid var(--bd);font-size:
 </div>
 <div class="stats" id="stats"></div>
 
+<section id="qod" style="padding:6px 0 0"><div class="glass qod rv"><span class="qml" id="qml"></span><div class="qh"><svg viewBox="0 0 24 24" class="mi"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg> <span data-i="qodH"></span></div><blockquote class="qt" id="qt"></blockquote><small class="qa" id="qa"></small></div></section>
+
 <section id="about"><h2 class="rv" data-i="aboutH"></h2><p class="lead rv" data-i="aboutL"></p>
 <div class="glass ab rv"><p id="bt"></p><div class="chips" id="ch"></div></div></section>
 
@@ -211,7 +248,10 @@ th,td{padding:11px;text-align:start;border-bottom:1px solid var(--bd);font-size:
 
 <section id="events"><h2 class="rv" data-i="evH"></h2><p class="lead rv" data-i="evL"></p><div id="el"></div><div class="gmore" id="emw"></div></section>
 
+<section id="videos"><h2 class="rv" data-i="vidH"></h2><p class="lead rv" data-i="vidL"></p><div class="grid" id="vl"></div><div class="gmore" id="vmw"></div></section>
+
 <section id="gallery"><h2 class="rv" data-i="galH"></h2><p class="lead rv" data-i="galL"></p><div class="mas" id="gl"></div><div class="gmore" id="gmw"></div></section>
+
 
 <section id="contact"><button class="glass cbar rv" id="ct"><span data-i="ctBar"></span><span id="cv"></span></button>
 <div class="cform" id="cf"><div class="glass">
@@ -228,19 +268,35 @@ th,td{padding:11px;text-align:start;border-bottom:1px solid var(--bd);font-size:
 
 <div class="md lg" id="lm"><div class="beams" id="bm"></div><div class="glass lbox"><h3 style="margin-bottom:6px" data-i="lgT"></h3><p style="color:var(--mut);margin-bottom:14px;font-size:.95rem" data-i="lgS"></p>
 <input id="lu" data-ip="uName" autocomplete="username"><input id="lp" type="password" data-ip="uPass" autocomplete="current-password"><div class="row"><button class="btn" id="go" data-i="lgGo"></button><button class="btn g" id="lc" data-i="cancel"></button></div></div></div>
-<div class="md big" id="am"><div class="glass"><h3 id="at" style="font-size:1.5rem"></h3><small id="ad" style="color:var(--mut)"></small><div class="gal" id="ag"></div><div id="ab" style="white-space:pre-wrap;margin:16px 0 20px"></div><button class="btn g" id="ac" data-i="close"></button></div></div>
+<div class="md big" id="am"><div class="glass"><h3 id="at" style="font-size:1.5rem"></h3><small id="ad" style="color:var(--mut)"></small><div class="gal" id="ag"></div><div id="ab" style="white-space:pre-wrap;margin:16px 0 20px"></div><div class="shr" id="ashr"></div><button class="btn g" id="ac" data-i="close"></button></div></div>
 <div class="lbx" id="lb"><button class="lbn lbp" id="lbp" aria-label="prev"></button><img id="lbi" alt=""><button class="lbn lbq" id="lbn" aria-label="next"></button><button class="lbc" id="lbc" aria-label="close"></button><div class="lbt" id="lbt"></div></div>
+<div class="md" id="rm"><div class="glass"><h3 id="rmt"></h3><div id="rmb"></div></div></div>
+<div class="md big" id="vdm"><div class="glass"><h3 id="vdt" style="font-size:1.4rem"></h3><div id="vdp"></div><p id="vdd" style="color:var(--mut);margin:12px 0"></p><div class="row"><button class="btn" id="vdplay" data-i="vidPlay"></button><a class="btn g" id="vdyt" target="_blank" rel="noopener noreferrer" data-i="vidYt"></a><button class="btn g" id="vdc" data-i="close"></button></div></div></div>
 <button class="glass bell" id="bell" data-bell aria-label="notifications"></button>
 <div class="md big" id="nb"><div class="glass"><h3 data-i="nTitle"></h3><div class="srow" style="margin:14px 0 6px"><b style="flex:1" data-i="nEnable"></b><label class="sw"><input type="checkbox" id="nsw"><i></i></label></div><p id="nst" style="color:var(--mut);font-size:.9rem;margin-bottom:14px"></p><div id="nlist"></div><button class="btn g" id="nbc" data-i="close" style="margin-top:14px"></button></div></div>
 <div id="toast" class="glass"></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[].slice.call(document.querySelectorAll(s));
-const I={menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',close:'<path d="M18 6 6 18M6 6l12 12"/>',chev:'<path d="m6 9 6 6 6-6"/>',lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',award:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" x2="16" y1="13" y2="13"/><line x1="8" x2="16" y1="17" y2="17"/>',compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',cal:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',flag:'<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 8 2a6 6 0 0 0 4-1v12a6 6 0 0 1-4 1c-3 0-5-2-8-2a6 6 0 0 0-4 1"/>',
-bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',gmail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',x:'<path d="M4 4h4l12 16h-4z"/><path d="M4 20l7-7.5M20 4l-6.5 7"/>',youtube:'<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',instagram:'<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',whatsapp:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9 9.5c.5 2 2.5 4 5 5l1.5-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/>',tiktok:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'};
+const I={quote:'<path d="M3 21c3 0 5-2 5-5V5H2v7h4c0 3-1 5-3 5v4zM14 21c3 0 5-2 5-5V5h-6v7h4c0 3-1 5-3 5v4z"/>',menu:'<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',close:'<path d="M18 6 6 18M6 6l12 12"/>',chev:'<path d="m6 9 6 6 6-6"/>',lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',trend:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',award:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" x2="16" y1="13" y2="13"/><line x1="8" x2="16" y1="17" y2="17"/>',compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',cal:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',flag:'<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 8 2a6 6 0 0 0 4-1v12a6 6 0 0 1-4 1c-3 0-5-2-8-2a6 6 0 0 0-4 1"/>',
+play:'<polygon points="6 3 20 12 6 21 6 3"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',gmail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',x:'<path d="M4 4h4l12 16h-4z"/><path d="M4 20l7-7.5M20 4l-6.5 7"/>',youtube:'<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',instagram:'<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',whatsapp:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9 9.5c.5 2 2.5 4 5 5l1.5-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/>',tiktok:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'};
 const ic=(n,s=28)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 const mem={};
-const load=(k,d)=>{try{const v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d};
+/* Security migration: purge legacy plaintext credentials from browser storage. */
+try{localStorage.removeItem("acc");localStorage.removeItem("acc2")}catch(e){}
+/* New Supabase project values will be supplied in the next stage. */
+const SUPABASE_CONFIG=Object.freeze({url:"",anonKey:""});
+let supabaseClient=null;
+async function initSupabase(){
+ if(!SUPABASE_CONFIG.url||!SUPABASE_CONFIG.anonKey)throw new Error("SUPABASE_NOT_CONFIGURED");
+ if(supabaseClient)return supabaseClient;
+ if(!window.supabase?.createClient)await new Promise((resolve,reject)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";sc.onload=resolve;sc.onerror=()=>reject(new Error("SUPABASE_SDK_LOAD_FAILED"));document.head.appendChild(sc)});
+ if(!window.supabase?.createClient)throw new Error("SUPABASE_SDK_UNAVAILABLE");
+ supabaseClient=window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ return supabaseClient;
+}
+const fit=(o,d)=>{if(d===null||d===undefined)return o;if(Array.isArray(d))return Array.isArray(o)?o.filter(x=>x&&typeof x=="object"):d;if(typeof d=="object")return o&&typeof o=="object"&&!Array.isArray(o)?o:d;return typeof o==typeof d?o:d};
+const load=(k,d)=>{try{const v=localStorage.getItem(k);if(v!==null)return fit(JSON.parse(v),d)}catch(e){}return k in mem?fit(mem[k],d):d};
 const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T={ar:{},en:{}};const D=(k,a,e)=>{T.ar[k]=a;T.en[k]=e};
@@ -265,7 +321,7 @@ D("ek1","محاضرة","Lecture");D("ek2","ورشة","Workshop");D("ek3","مؤت
 D("lgT","تسجيل الدخول","Sign in");D("lgS","أدخل بيانات الدخول للمتابعة.","Enter your credentials to continue.");D("uName","اسم المستخدم","Username");D("uPass","كلمة المرور","Password");D("lgGo","دخول","Sign in");D("cancel","إلغاء","Cancel");D("close","إغلاق","Close");D("bad","بيانات الدخول غير صحيحة","Incorrect credentials");
 D("dash","لوحة التحكم","Dashboard");D("out","خروج","Sign out");
 D("tR","الطلبات","Requests");D("tA","المقالات","Articles");D("tE","الفعاليات","Events");D("tP","الملف الشخصي","Profile");D("tS","التواصل الاجتماعي","Social");D("tL","السجل","Log");D("tX","النصوص","Texts");D("tC","الحسابات والأقسام","Accounts & Sections");
-D("nReq","طلب","requests");D("hType","النوع / الرسالة","Type / Message");D("hDate","التاريخ","Date");D("hStat","الحالة","Status");D("stNew","جديد","New");D("stDone","تمت المتابعة","Handled");D("del","حذف","Delete");D("edit","تعديل","Edit");D("sure","تأكيد؟","Confirm?");D("csv","تصدير CSV","Export CSV");D("noReq","لا توجد طلبات بعد","No requests yet");
+D("nReq","طلب","requests");D("hType","النوع / الرسالة","Type / Message");D("hDate","التاريخ","Date");D("hStat","الحالة","Status");D("stNew","جديد","New");D("stDone","تمت المتابعة","Handled");D("del","حذف","Delete");D("edit","تعديل","Edit");D("sure","تأكيد؟","Confirm?");D("noReq","لا توجد طلبات بعد","No requests yet");
 D("addA","إضافة مقال","Add article");D("editA","تعديل مقال","Edit article");D("addE","إضافة فعالية أو مشاركة","Add event or appearance");D("editE","تعديل فعالية","Edit event");
 D("tAr","العنوان (عربي)","Title (Arabic)");D("tEn","العنوان (إنجليزي)","Title (English)");D("sAr","الملخص (عربي)","Summary (Arabic)");D("sEn","الملخص (إنجليزي)","Summary (English)");D("bAr","النص (عربي)","Body (Arabic)");D("bEn","النص (إنجليزي)","Body (English)");
 D("wAr","التاريخ والمكان (عربي)","Date & place (Arabic)");D("wEn","التاريخ والمكان (إنجليزي)","Date & place (English)");D("dAr","الوصف (عربي)","Description (Arabic)");D("dEn","الوصف (إنجليزي)","Description (English)");D("type","النوع","Type");
@@ -276,7 +332,7 @@ D("p_x","منصة X","X");D("p_youtube","يوتيوب","YouTube");D("p_instagram
 D("logH","سجل النظام","System log");D("hTime","الوقت","Time");D("hUser","المستخدم","User");D("hAct","الإجراء","Action");D("hDet","التفاصيل","Details");D("noLog","السجل فارغ","Log is empty");D("clr","مسح السجل","Clear log");D("visitor","زائر","Visitor");
 D("l_login","تسجيل دخول","Signed in");D("l_fail","محاولة دخول فاشلة","Failed sign-in");D("l_out","تسجيل خروج","Signed out");D("l_artA","إضافة مقال","Article added");D("l_artE","تعديل مقال","Article edited");D("l_artD","حذف مقال","Article deleted");
 D("l_evA","إضافة فعالية","Event added");D("l_evE","تعديل فعالية","Event edited");D("l_evD","حذف فعالية","Event deleted");D("l_bio","تعديل الملف الشخصي","Profile updated");D("l_pho","تغيير الصورة الشخصية","Profile photo changed");D("l_soc","تعديل أزرار التواصل","Social buttons updated");
-D("l_req","طلب جديد","New request");D("l_reqS","تحديث حالة طلب","Request status changed");D("l_reqD","حذف طلب","Request deleted");D("l_csv","تصدير الطلبات","Requests exported");D("l_txt","تعديل نصوص النظام","System texts updated");D("l_rst","إعادة ضبط النصوص","Texts reset");D("l_acc","تعديل الحسابات","Accounts updated");D("l_sec","تعديل ظهور الأقسام","Section visibility updated");D("l_clr","مسح السجل","Log cleared");
+D("l_req","طلب جديد","New request");D("l_reqS","تحديث حالة طلب","Request status changed");D("l_reqD","حذف طلب","Request deleted");D("l_txt","تعديل نصوص النظام","System texts updated");D("l_rst","إعادة ضبط النصوص","Texts reset");D("l_acc","تعديل الحسابات","Accounts updated");D("l_sec","تعديل ظهور الأقسام","Section visibility updated");D("l_clr","مسح السجل","Log cleared");
 D("txH","تحرير نصوص النظام","Edit system texts");D("txD","عدّل أي نص في الواجهة بالعربية والإنجليزية. افصل الكلمات المتحركة بـ |","Edit any interface text in Arabic and English. Separate rotating words with |");D("txSave","حفظ النصوص","Save texts");D("txRst","إعادة الضبط","Reset to default");
 D("accH","كلمات المرور","Passwords");D("accA","كلمة مرور حساب الدكتور — اتركها فارغة بلا تغيير","Doctor account password — leave blank to keep");D("accS","كلمة مرور superadmin — اتركها فارغة بلا تغيير","superadmin password — leave blank to keep");
 D("secH","ظهور الأقسام في الصفحة","Section visibility on the page");D("sc_stats","مربعات القيم","Value boxes");
@@ -286,15 +342,24 @@ D("addN","إضافة خبر عاجل","Add breaking news");D("editN","تعديل
 D("nShared","النشر مشترك: يصل الخبر لكل من يفتح الصفحة بحساب Claude.","Shared publishing: reaches everyone who opens the page with a Claude account.");D("nLocalN","الأخبار محفوظة في هذا المتصفح فقط حاليًا.","News is saved in this browser only for now.");D("nNoPerm","حُفظ محليًا فقط؛ لا تملك صلاحية النشر المشترك.","Saved locally only; no permission for shared publishing.");
 D("l_nA","إضافة خبر عاجل","Breaking news added");D("l_nE","تعديل خبر عاجل","Breaking news edited");D("l_nD","حذف خبر عاجل","Breaking news deleted");D("l_nT","تغيير حالة خبر عاجل","Breaking news toggled");
 D("nExp","ينتهي الخبر في (اختياري)","News expires at (optional)");D("nExpD","اتركه فارغًا ليبقى الخبر حتى تُوقفه يدويًا.","Leave empty to keep the news until you pause it manually.");D("nExpired","منتهٍ","Expired");D("nEnds","ينتهي","Ends");D("nPast","الوقت المحدد مضى، اختر وقتًا قادمًا","The chosen time has passed, pick a future time");
+D("regBtn","سجّل مقعدك","Register");D("regFull","اكتمل العدد","Full");D("regLeft","المقاعد المتبقية","Seats left");D("regTitle","التسجيل في","Register for");D("regOk","تم تسجيلك بنجاح","You are registered");D("regNote","سيتواصل معك فريق الدكتور لتأكيد المقعد.","The doctor's team will contact you to confirm your seat.");D("regDup","هذا الرقم مسجّل مسبقًا في هذه الفعالية","This phone is already registered for this event");D("regWa","أرسل التأكيد عبر واتساب","Send confirmation via WhatsApp");D("regWaMsg","طلب تسجيل في فعالية","Event registration request");
+D("regOnL","تفعيل التسجيل في الفعالية","Enable registration for this event");D("regSeats","عدد المقاعد (0 = بلا حد)","Seats (0 = unlimited)");D("tQ","التسجيلات","Registrations");D("regAll","كل الفعاليات","All events");D("hEvent","الفعالية","Event");D("noReg","لا توجد تسجيلات بعد","No registrations yet");D("regCount","مسجّل","registered");D("l_regA","تسجيل في فعالية","Event registration");D("l_regD","حذف تسجيل","Registration deleted");
+
+
+D("shareT","شارك المقال","Share this article");D("copied","تم نسخ الرابط","Link copied");D("copyL","نسخ الرابط","Copy link");D("pTg","تيليجرام","Telegram");D("siteU","رابط الموقع (يُستخدم في المشاركة)","Site link (used for sharing)");
+D("qodH","عبارة اليوم","Quote of the Day");D("tK","عبارات اليوم","Daily quotes");D("qAdd","إضافة عبارة اليوم","Add a daily quote");D("qAr","العبارة (عربي)","Quote (Arabic)");D("qEn","العبارة (إنجليزي)","Quote (English)");D("qNote","عباراتك تدخل في التناوب اليومي مع العبارات الجاهزة.","Your quotes join the daily rotation with the built-in ones.");D("l_qA","إضافة عبارة اليوم","Daily quote added");D("l_qD","حذف عبارة اليوم","Daily quote deleted");D("qsH","إعدادات عبارة اليوم","Quote of the Day settings");D("qsShow","إظهار صندوق عبارة اليوم في الصفحة","Show the quote box on the page");D("qsIv","مدة بقاء كل عبارة","How long each quote stays");D("qiH1","ساعة واحدة","1 hour");D("qiH6","6 ساعات","6 hours");D("qiH12","12 ساعة","12 hours");D("qiD1","يوم واحد (الافتراضي)","1 day (default)");D("qiD7","أسبوع","1 week");D("qiR","عشوائية عند كل زيارة","Random on each visit");D("qsHr","وقت تبديل العبارة","Switch time");D("qsSrc","مصدر العبارات","Quote source");D("qsrAll","الجاهزة + عباراتي","Built-in + mine");D("qsrMine","عباراتي فقط","Mine only");D("qsrBuilt","الجاهزة فقط","Built-in only");D("qsPin","تثبيت عبارة معيّنة","Pin a specific quote");D("qsAuto","تلقائي (بدون تثبيت)","Automatic (no pin)");D("qsPinTo","ينتهي التثبيت في (اختياري)","Pin ends at (optional)");D("qsFrom","يبدأ ظهور الصندوق في (اختياري)","Box appears from (optional)");D("qsTo","يختفي الصندوق في (اختياري)","Box disappears at (optional)");D("qsHh","إظهار عنوان الصندوق","Show the box heading");D("qsQi","إظهار أيقونة الاقتباس","Show the quote icon");D("qsAn","حركة ظهور الكلمات","Word-by-word animation");D("qsFs","حجم الخط","Font size");D("qfS","صغير","Small");D("qfM","متوسط","Medium");D("qfL","كبير","Large");D("qsAuto2","تُحفظ التغييرات تلقائيًا عند تعديل أي خيار.","Changes are saved automatically when you change an option.");D("qCur","العبارة الحالية","Current quote");D("qsNext","التغيير القادم:","Next change:");D("qsRnd","تتغير عند كل زيارة","changes on each visit");D("qsPinned","مثبّتة","pinned");D("qsHidNow","الصندوق مخفي الآن","box is hidden now");D("qsEmpty","لا توجد عبارات متاحة حاليًا، لذلك الصندوق مخفي.","No quotes are available right now, so the box is hidden.");D("badR","وقت الاختفاء يجب أن يكون بعد وقت الظهور","The end time must be after the start time");D("qAu","القائل / المصدر (اختياري)","Author / source (optional)");D("qEdT","تعديل عبارة","Edit quote");D("qOff","مخفية","Hidden");D("qSch","مجدولة","Scheduled");D("qEnd","منتهية","Ended");D("qBuilt","جاهزة","Built-in");D("qMine","عباراتي","Mine");D("qEdited","معدّلة","Edited");D("qHide","إخفاء","Hide");D("qShowB","إظهار","Show");D("qPinB","تثبيت","Pin");D("qUnpin","إلغاء التثبيت","Unpin");D("qRst","استعادة الأصل","Restore original");D("qFromL","تظهر من (اختياري)","Shows from (optional)");D("qToL","تنتهي في (اختياري)","Ends at (optional)");D("qAll","كل العبارات","All quotes");D("l_qE","تعديل عبارة اليوم","Daily quote edited");D("l_qS","تعديل إعدادات عبارة اليوم","Daily quote settings changed");D("l_qT","تغيير حالة عبارة اليوم","Daily quote status changed");
+D("vidH","الفيديو والمحاضرات","Videos & Lectures");D("vidL","محاضرات ولقاءات مرئية للدكتور.","Lectures and video talks by the doctor.");D("vidE","ستُضاف الفيديوهات قريبًا","Videos coming soon");D("mVid","الفيديو","Videos");D("vidPlay","تشغيل هنا","Play here");D("vidYt","فتح في يوتيوب","Open on YouTube");D("tY","الفيديو والمحاضرات","Videos");D("addV","إضافة فيديو","Add video");D("editV","تعديل فيديو","Edit video");D("vidUrl","رابط يوتيوب","YouTube link");D("vidBad","رابط يوتيوب غير صالح","Invalid YouTube link");D("l_vidA","إضافة فيديو","Video added");D("l_vidE","تعديل فيديو","Video edited");D("l_vidD","حذف فيديو","Video deleted");
+D("pubL","موعد النشر (اختياري)","Publish at (optional)");D("pubD","اتركه فارغًا للنشر فورًا، أو حدّد وقتًا ليظهر تلقائيًا.","Leave empty to publish now, or pick a time for it to appear automatically.");D("schedP","مجدول","Scheduled");
 D("galE","ستُضاف الصور قريبًا","Photos coming soon");D("mGal","المعرض","Gallery");D("tG","المعرض","Gallery");D("galUp","رفع صور للمعرض (يمكن اختيار عدة صور)","Upload gallery photos (multiple allowed)");D("capAr","التعليق (عربي)","Caption (Arabic)");D("capEn","التعليق (إنجليزي)","Caption (English)");D("l_galA","إضافة صور للمعرض","Gallery photos added");D("l_galE","تعديل تعليقات المعرض","Gallery captions edited");D("l_galD","حذف صورة من المعرض","Gallery photo deleted");
 D("accU","اسم مستخدم حساب الدكتور","Doctor account username");D("accOn","تفعيل حساب الدكتور","Doctor account enabled");D("badU","اسم مستخدم غير صالح (بدون مسافات وليس superadmin)","Invalid username (no spaces, not superadmin)");
 D("tV","الزوار","Visitors");D("vTot","إجمالي الزيارات","Total visits");D("vUni","زوار فريدون","Unique visitors");D("vTod","زيارات اليوم","Today");D("v14","آخر 14 يومًا","Last 14 days");
-D("vShared","العدّاد مشترك بين كل من فتح الصفحة عبر حساب Claude.","Shared counter across everyone who opened the page with a Claude account.");D("vLocal","العدّاد هنا محلي في هذا المتصفح فقط.","The counter here is local to this browser only.");
+D("vShared","سيصبح العدّاد مشتركاً بعد ربط قاعدة بيانات Supabase.","The counter will be shared after the Supabase database is connected.");D("vLocal","العدّاد هنا محلي في هذا المتصفح فقط.","The counter here is local to this browser only.");
 const PL=["x","youtube","instagram","facebook","linkedin","gmail","whatsapp","tiktok"];
-const EK=["name","role","tag","h1a","rot","h1b","sub","btnAbout","btnContact","mAbout","mArt","mEv","mCon","s1t","s1d","s2t","s2d","s3t","s3d","s4t","s4d","aboutH","aboutL","galH","galL","galE","mGal","c1","c2","c3","c4","artH","artL","artE","artE2","read","evH","evL","evE","ctBar","k1","k2","k3","k4","ek1","ek2","ek3","ek4","rights"];
+const EK=["name","role","tag","h1a","rot","h1b","sub","btnAbout","btnContact","mAbout","mArt","mEv","mCon","s1t","s1d","s2t","s2d","s3t","s3d","s4t","s4d","aboutH","aboutL","galH","galL","galE","mGal","qodH","vidH","vidL","vidE","regBtn","c1","c2","c3","c4","artH","artL","artE","artE2","read","evH","evL","evE","ctBar","k1","k2","k3","k4","ek1","ek2","ek3","ek4","rights"];
 let lang=load("lang","ar"),ov=load("ov",{ar:{},en:{}}),arts=load("arts",[]),evs=load("evs",[]),reqs=load("reqs",[]),bio=load("bio",{ar:"",en:""}),photo=load("photo",""),photoF=load("photoF",""),logs=load("logs",[]),
-soc=load("soc",{}),sec=load("sec",{stats:1,about:1,art:1,ev:1,con:1}),acc2=load("acc2",null)||(()=>{const o=load("acc",{});return{au:"admin",ap:o.admin||"1234",aon:true,sp:o.superadmin||"Super@1234"}})(),gal=load("gal",[]),gv=[],news=load("news",[]),sub=load("nsub",{on:false,sys:false}),nread=load("nread",0),nlast=load("nlast",null)||(()=>{const v=Date.now();save("nlast",v);return v})(),bnClosed=false,ndb=null,me=null,dashOn=false,tab="r",ed={a:null,e:null},wimg=[];
-PL.forEach(p=>{if(!soc[p])soc[p]={on:false,url:""}});
+soc=load("soc",{}),sec=load("sec",{stats:1,about:1,art:1,ev:1,con:1}),gal=load("gal",[]),gv=[],vids=load("vids",[]),cq=load("cq",[]),regs=load("evregs",[]),siteUrl=load("site",""),news=load("news",[]),sub=load("nsub",{on:false,sys:false}),nread=load("nread",0),nlast=load("nlast",null)||(()=>{const v=Date.now();save("nlast",v);return v})(),bnClosed=false,me=null,dashOn=false,tab="r",ed={a:null,e:null},wimg=[];
+PL.forEach(p=>{if(!soc[p]||typeof soc[p]!="object")soc[p]={on:false,url:""}});
+let qs=Object.assign({iv:"d1",hr:0,src:"all",pin:"",pinTo:0,from:0,to:0,hh:1,an:1,qi:1,fs:"m",hid:[],ov:{}},load("qs",{}));if(!Array.isArray(qs.hid))qs.hid=[];if(!qs.ov||typeof qs.ov!="object")qs.ov={};
 const t=k=>{const o=ov[lang];return(o&&o[k])||T[lang][k]||k};
 const L2=(o,k)=>{const a=lang=="ar"?"Ar":"En",b=lang=="ar"?"En":"Ar";return o[k+a]||o[k+b]||""};
 const loc=()=>lang=="ar"?"ar-EG":"en-GB";
@@ -310,19 +375,23 @@ function menu(o){$("#mn").classList.toggle("open",o);$("#mt").innerHTML=ic(o?"cl
 $("#mt").onclick=()=>menu(!$("#mn").classList.contains("open"));
 $("#nm").onclick=()=>{menu(false);me?location.hash="dashboard":openLogin()};
 $("#lk").innerHTML=ic("lock",15);$("#cv").innerHTML=ic("chev",24);
-function buildMenu(){const L=[["about","mAbout","users","about"],["articles","mArt","file","art"],["events","mEv","cal","ev"],["gallery","mGal","image","gal"],["contact","mCon","send","con"]].filter(x=>sec[x[3]]!==0);
+function buildMenu(){const L=[["about","mAbout","users","about"],["articles","mArt","file","art"],["events","mEv","cal","ev"],["videos","mVid","play","vid"],["gallery","mGal","image","gal"],["contact","mCon","send","con"]].filter(x=>sec[x[3]]!==0);
 $("#ml").innerHTML=L.map(x=>`<button data-go="${x[0]}">${ic(x[2],20)}${esc(t(x[1]))}</button>`).join("")+`<button data-bell>${ic("bell",20)}${esc(t("mNotif"))}</button><button data-lang>${ic("globe",20)}${esc(t("mLang"))}</button>`}
 /* login */
 function beams(){let h="";for(let i=0;i<24;i++)h+=`<i class="beam" style="left:${Math.random()*100}%;width:${(1+Math.random()*2.5).toFixed(1)}px;animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(.8+Math.random()*.6).toFixed(2)}s"></i>`;$("#bm").innerHTML=h}
 function openLogin(){$("#lu").value="";$("#lp").value="";beams();$("#lm").classList.add("on");setTimeout(()=>$("#lu").focus(),1500)}
 $("#lc").onclick=()=>$("#lm").classList.remove("on");
-function tryLogin(){const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
-const sa=u=="superadmin"&&p===acc2.sp,ad=acc2.aon&&u==acc2.au.toLowerCase()&&p===acc2.ap;if(sa||ad){me={u:sa?"superadmin":acc2.au,role:sa?"super":"admin"};lg("l_login");$("#lm").classList.remove("on");tab="r";location.hash="dashboard";route()}else{lg("l_fail");toast(t("bad"))}}
+function tryLogin(){
+ /* Login is intentionally closed until Supabase Auth and server-side roles are provisioned. */
+ $("#lp").value="";lg("l_auth_pending");
+ toast(lang=="ar"?"تسجيل الدخول متوقف مؤقتاً لحين إعداد مصادقة Supabase والصلاحيات الآمنة.":"Sign-in is paused until Supabase Auth and secure roles are configured.",5000);
+}
 $("#go").onclick=tryLogin;$("#lp").onkeydown=$("#lu").onkeydown=e=>{if(e.key=="Enter")tryLogin();if(e.key=="Escape")$("#lm").classList.remove("on")};
 $("#out").onclick=()=>{lg("l_out");me=null;goHome()};
 function goHome(){if(location.hash=="#dashboard")history.replaceState(null,"",location.pathname+location.search);route()}
+/* Client-side role checks are presentation only; Supabase RLS must enforce real authorization. */
 function route(){let d=location.hash=="#dashboard";if(d&&!me){d=false;history.replaceState(null,"",location.pathname+location.search);openLogin()}
-dashOn=d;$("#ave").style.display=me?"grid":"none";$("#home").style.display=d?"none":"";$("#dash").style.display=d?"block":"none";if(d)drawDash();else obs();scrollTo(0,0)}
+dashOn=d;$("#ave").style.display=me?"grid":"none";$("#home").style.display=d?"none":"";$("#dash").style.display=d?"block":"none";if(d)drawDash();else obs();const am=location.hash.match(/^#article-(\d+)$/);if(am&&!d){const r=arts.find(x=>x.id==am[1]);if(r&&vis(r)){openItem(L2(r,"t"),r.d?new Date(r.d).toLocaleDateString(loc()):"",L2(r,"b")||L2(r,"s"),r.imgs);drawShare(r)}}else scrollTo({top:0,behavior:"instant"})}
 addEventListener("hashchange",route);
 /* language */
 function setLang(l){lang=l;save("lang",l);render()}
@@ -338,17 +407,17 @@ let artAll=false,evAll=false;
 function moreBtn(el,n,all,id){el.innerHTML=n>3?`<button class="btn g gm${all?" open":""}" id="${id}">${esc(t(all?"galLess":"galMore"))} ${ic("chev",18)}</button>`:""}
 $("#amw").addEventListener("click",e=>{if(e.target.closest("#amb")){artAll=!artAll;drawArts();obs();if(!artAll)$("#articles").scrollIntoView({behavior:"smooth"})}});
 $("#emw").addEventListener("click",e=>{if(e.target.closest("#emb")){evAll=!evAll;drawEvs();obs();if(!evAll)$("#events").scrollIntoView({behavior:"smooth"})}});
-function drawArts(){const l=arts.slice().reverse();$("#al").innerHTML=l.length?(artAll?l:l.slice(0,3)).map(a=>`<div class="glass pc rv" data-art="${a.id}">${a.imgs&&a.imgs[0]?`<img class="cv" src="${esc(a.imgs[0])}" alt="">`:""}<div class="bd">${a.imgs&&a.imgs[0]?"":`<div class="ic">${ic("file")}</div>`}<h3>${esc(L2(a,"t"))}</h3><p>${esc(L2(a,"s"))}</p><small>${a.d?new Date(a.d).toLocaleDateString(loc()):""}</small><em>${esc(t("read"))}</em></div></div>`).join(""):`<div class="glass empty rv" style="grid-column:1/-1">${ic("file",34)}<b>${esc(t("artE"))}</b><br>${esc(t("artE2"))}</div>`;moreBtn($("#amw"),l.length,artAll,"amb")}
+function drawArts(){const l=arts.filter(vis).slice().reverse();$("#al").innerHTML=l.length?(artAll?l:l.slice(0,3)).map(a=>`<div class="glass pc rv" data-art="${a.id}">${a.imgs&&a.imgs[0]?`<img class="cv" src="${esc(a.imgs[0])}" alt="">`:""}<div class="bd">${a.imgs&&a.imgs[0]?"":`<div class="ic">${ic("file")}</div>`}<h3>${esc(L2(a,"t"))}</h3><p>${esc(L2(a,"s"))}</p><small>${a.d?new Date(a.d).toLocaleDateString(loc()):""}</small><em>${esc(t("read"))}</em></div></div>`).join(""):`<div class="glass empty rv" style="grid-column:1/-1">${ic("file",34)}<b>${esc(t("artE"))}</b><br>${esc(t("artE2"))}</div>`;moreBtn($("#amw"),l.length,artAll,"amb")}
 const EI={ek1:"mic",ek2:"users",ek3:"cal",ek4:"flag"};
-function drawEvs(){const l=evs.slice().reverse();$("#el").innerHTML=l.length?(evAll?l:l.slice(0,3)).map(v=>`<div class="glass ev rv" data-ev="${v.id}"><div class="dt">${ic(EI[v.k]||"cal",22)}${esc(t(v.k))}</div><div class="i"><b>${esc(L2(v,"t"))}</b><br><small>${esc(L2(v,"w"))}</small><p>${esc(L2(v,"d"))}</p></div>${v.imgs&&v.imgs[0]?`<img src="${esc(v.imgs[0])}" alt="">`:""}</div>`).join(""):`<div class="glass empty rv">${ic("cal",34)}<b>${esc(t("evE"))}</b></div>`;moreBtn($("#emw"),l.length,evAll,"emb")}
+function drawEvs(){const l=evs.filter(vis).slice().reverse();$("#el").innerHTML=l.length?(evAll?l:l.slice(0,3)).map(v=>`<div class="glass ev rv" data-ev="${v.id}"><div class="dt">${ic(EI[v.k]||"cal",22)}${esc(t(v.k))}</div><div class="i"><b>${esc(L2(v,"t"))}</b><br><small>${esc(L2(v,"w"))}</small><p>${esc(L2(v,"d"))}</p>${regBtn(v)}</div>${v.imgs&&v.imgs[0]?`<img src="${esc(v.imgs[0])}" alt="">`:""}</div>`).join(""):`<div class="glass empty rv">${ic("cal",34)}<b>${esc(t("evE"))}</b></div>`;moreBtn($("#emw"),l.length,evAll,"emb")}
 function drawSel(){const v=$("#ck").value;$("#ck").innerHTML=["k1","k2","k3","k4"].map(k=>`<option value="${k}">${esc(t(k))}</option>`).join("");if(v)$("#ck").value=v}
 function drawDock(){$("#dock").innerHTML=PL.filter(p=>soc[p].on&&href(p,soc[p].url)).map(p=>`<a class="glass sb" href="${esc(href(p,soc[p].url))}"${/^mailto:/.test(href(p,soc[p].url))?"":' target="_blank"'} rel="noopener noreferrer" aria-label="${esc(t("p_"+p))}">${ic(p,20)}</a>`).join("")}
-function applySec(){[["stats","#stats"],["about","#about"],["art","#articles"],["ev","#events"],["gal","#gallery"],["con","#contact"]].forEach(x=>{$(x[1]).style.display=sec[x[0]]===0?"none":""})}
+function applySec(){[["stats","#stats"],["about","#about"],["art","#articles"],["ev","#events"],["vid","#videos"],["gal","#gallery"],["con","#contact"]].forEach(x=>{$(x[1]).style.display=sec[x[0]]===0?"none":""})}
 function words(){WD=t("rot").split("|").filter(Boolean);$("#rot").textContent=WD[wi%WD.length]||""}
 setInterval(()=>{if(!WD.length)return;wi=(wi+1)%WD.length;const e=$("#rot");e.style.opacity=0;setTimeout(()=>{e.textContent=WD[wi];e.style.opacity=1},300)},2800);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 function obs(){$$(".rv:not(.in)").forEach(e=>io.observe(e))}
-function render(){applyI();buildMenu();drawStats();drawChips();drawBio();drawPhoto();drawArts();drawEvs();drawGal();drawBn();drawBell();drawSel();drawDock();applySec();words();if(dashOn&&me)drawDash();obs()}
+function render(){applyI();buildMenu();drawStats();drawChips();drawBio();drawPhoto();drawArts();drawEvs();drawGal();drawVids();drawQod();drawBn();drawBell();drawSel();drawDock();applySec();words();if(dashOn&&me)drawDash();obs()}
 let galAll=false;
 function drawGal(){gv=gal.slice().reverse();$("#gl").className="mas"+(gv.length>=6&&!galAll?" six":"");$("#gl").innerHTML=gv.length?gv.slice(0,galAll?gv.length:6).map((g,i)=>`<div class="gw rv" style="transition-delay:${(i%6)*70}ms"><figure class="gi" data-gi="${i}"><img loading="lazy" src="${esc(g.s)}" alt=""><figcaption>${esc(L2(g,"c"))}</figcaption></figure></div>`).join(""):`<div class="glass empty rv" style="grid-column:1/-1">${ic("image",34)}<b>${esc(t("galE"))}</b></div>`;galBtn()}
 function galBtn(){$("#gmw").innerHTML=gv.length>6?`<button class="btn g gm${galAll?" open":""}" id="gm">${esc(t(galAll?"galLess":"galMore"))} ${ic("chev",18)}</button>`:""}
@@ -369,14 +438,17 @@ $("#ave").innerHTML=ic("camera",18);$("#ave").onclick=()=>$("#avf").click();
 $("#avf").onchange=e=>{upPhoto(e.target.files[0]);e.target.value=""};
 $(".avatar").onclick=()=>{if(photo)openPhoto()};
 /* modals + clicks */
-function openItem(ti,meta,body,imgs){$("#at").textContent=ti;$("#ad").textContent=meta;$("#ab").textContent=body;$("#ag").innerHTML=(imgs||[]).map(s=>`<img src="${esc(s)}" alt="">`).join("");$("#am").classList.add("on")}
+function openItem(ti,meta,body,imgs){$("#ashr").innerHTML="";$("#at").textContent=ti;$("#ad").textContent=meta;$("#ab").textContent=body;$("#ag").innerHTML=(imgs||[]).map(s=>`<img src="${esc(s)}" alt="">`).join("");$("#am").classList.add("on")}
 document.addEventListener("click",e=>{
-const a=e.target.closest("[data-art]");if(a){const r=arts.find(x=>x.id==a.dataset.art);if(r)openItem(L2(r,"t"),r.d?new Date(r.d).toLocaleDateString(loc()):"",L2(r,"b")||L2(r,"s"),r.imgs);return}
+const a=e.target.closest("[data-art]");if(a){const r=arts.find(x=>x.id==a.dataset.art);if(r)openItem(L2(r,"t"),r.d?new Date(r.d).toLocaleDateString(loc()):"",L2(r,"b")||L2(r,"s"),r.imgs);if(r)drawShare(r);return}
+const vd=e.target.closest("[data-vid]");if(vd){vOpen(+vd.dataset.vid);return}
+const rg=e.target.closest("[data-reg]");if(rg){if(!rg.disabled)openReg(rg.dataset.reg);return}
 const v=e.target.closest("[data-ev]");if(v){const r=evs.find(x=>x.id==v.dataset.ev);if(r)openItem(L2(r,"t"),t(r.k)+" · "+L2(r,"w"),L2(r,"d"),r.imgs);return}
 const gi=e.target.closest("[data-gi]");if(gi){openLb(+gi.dataset.gi);return}
 if(e.target.closest("[data-bell]")){menu(false);openInbox();return}
 if(e.target.closest("[data-lang]")){setLang(lang=="ar"?"en":"ar");return}
-const g=e.target.closest("[data-go]");if(g){menu(false);goHome();setTimeout(()=>{const s=document.getElementById(g.dataset.go);s&&s.scrollIntoView({behavior:"smooth"})},80)}});
+const g=e.target.closest("[data-go]");if(g){menu(false);const id=g.dataset.go,jump=()=>{const s=document.getElementById(id);if(!s)return;const y=s.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||80);scrollTo({top:Math.max(0,y),behavior:"smooth"})};
+if(dashOn||location.hash){history.replaceState(null,"",location.pathname+location.search);route();setTimeout(jump,120)}else setTimeout(jump,60)}});
 $("#ac").onclick=()=>$("#am").classList.remove("on");$("#am").onclick=e=>{if(e.target.id=="am")$("#am").classList.remove("on")};
 $("#ct").onclick=()=>{$("#ct").classList.toggle("open");$("#cf").classList.toggle("open")};
 $("#cs").onclick=()=>{const n=$("#cn").value.trim(),p=$("#cp").value.trim(),em=$("#ce").value.trim();if(!n||!p){toast(t("fFill"));return}if(em&&!EM.test(em)){toast(t("badE"));return}
@@ -384,11 +456,11 @@ reqs.push({id:Date.now(),n,p,e:em,k:$("#ck").value,m:$("#cm").value,ok:false,at:
 const tl=$("#tilt");tl.addEventListener("mousemove",e=>{const r=tl.getBoundingClientRect();tl.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");tl.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*14+"deg")});tl.addEventListener("mouseleave",()=>{tl.style.setProperty("--rx","0deg");tl.style.setProperty("--ry","0deg")});
 addEventListener("mousemove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
 /* dashboard */
-const TN={r:"tR",a:"tA",e:"tE",n:"tN",g:"tG",v:"tV",p:"tP",s:"tS",l:"tL",x:"tX",c:"tC"};
-const tabsFor=()=>{const a=["r","a","e","n","g","v","p","s","l"];if(me.role=="super")a.push("x","c");return a};
+const TN={r:"tR",a:"tA",e:"tE",y:"tY",k:"tK",q:"tQ",n:"tN",g:"tG",v:"tV",p:"tP",s:"tS",l:"tL",x:"tX",c:"tC"};
+const tabsFor=()=>{const a=["r","a","e","y","q","n","g","k","v","p","s","l"];if(me.role=="super")a.push("x","c");return a};
 function drawDash(){if(!tabsFor().includes(tab))tab="r";$("#rl").textContent=me.u;
 $("#tabs").innerHTML=tabsFor().map(k=>`<button class="glass${k==tab?" act":""}" data-t="${k}">${esc(t(TN[k]))}</button>`).join("");
-({r:dR,a:dA,e:dE,n:dN,g:dG,v:dV,p:dP,s:dS,l:dL,x:dX,c:dC})[tab]()}
+({r:dR,a:dA,e:dE,y:dY,k:dK,q:dQ,n:dN,g:dG,v:dV,p:dP,s:dS,l:dL,x:dX,c:dC})[tab]()}
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;ed={a:null,e:null};wimg=[];drawDash()}});
 const fld=(id,k,v,rows)=>`<label class="fl">${esc(t(k))}</label>${rows?`<textarea id="${id}" rows="${rows}">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}">`}`;
 const val=id=>$("#"+id).value.trim();
@@ -403,16 +475,16 @@ $("#dc").innerHTML=`<div style="margin-bottom:10px"><b>${reqs.length} ${esc(t("n
 }
 /* articles */
 function dA(){const x=ed.a?arts.find(a=>a.id==ed.a):{};
-$("#dc").innerHTML=`<h3 style="margin-bottom:12px">${esc(t(ed.a?"editA":"addA"))}</h3><div class="two"><div>${fld("a_tAr","tAr",x.tAr)}${fld("a_sAr","sAr",x.sAr)}${fld("a_bAr","bAr",x.bAr,6)}</div><div>${fld("a_tEn","tEn",x.tEn)}${fld("a_sEn","sEn",x.sEn)}${fld("a_bEn","bEn",x.bEn,6)}</div></div>${imgUI()}<div class="row"><button class="btn" id="sv">${esc(t(ed.a?"save":"publish"))}</button>${ed.a?`<button class="btn g" data-a="cancel">${esc(t("cancel"))}</button>`:""}</div><h3 style="margin:22px 0 6px">${esc(t("list"))}</h3>${arts.slice().reverse().map(a=>`<div class="lst"><span>${esc(L2(a,"t"))}</span><span>${pills(a.id,"edA","delA")}</span></div>`).join("")||`<p style="color:var(--mut)">${esc(t("none"))}</p>`}`;
+$("#dc").innerHTML=`<h3 style="margin-bottom:12px">${esc(t(ed.a?"editA":"addA"))}</h3><div class="two"><div>${fld("a_tAr","tAr",x.tAr)}${fld("a_sAr","sAr",x.sAr)}${fld("a_bAr","bAr",x.bAr,6)}</div><div>${fld("a_tEn","tEn",x.tEn)}${fld("a_sEn","sEn",x.sEn)}${fld("a_bEn","bEn",x.bEn,6)}</div></div>${schedFld("a_p",x.pub)}${imgUI()}<div class="row"><button class="btn" id="sv">${esc(t(ed.a?"save":"publish"))}</button>${ed.a?`<button class="btn g" data-a="cancel">${esc(t("cancel"))}</button>`:""}</div><h3 style="margin:22px 0 6px">${esc(t("list"))}</h3>${arts.slice().reverse().map(a=>`<div class="lst"><span>${esc(L2(a,"t"))}${schedPill(a)}</span><span>${pills(a.id,"edA","delA")}</span></div>`).join("")||`<p style="color:var(--mut)">${esc(t("none"))}</p>`}`;
 bindImg();$("#sv").onclick=()=>{const tAr=val("a_tAr"),tEn=val("a_tEn");if(!tAr&&!tEn){toast(t("needT"));return}
-const o={tAr,tEn,sAr:val("a_sAr"),sEn:val("a_sEn"),bAr:$("#a_bAr").value,bEn:$("#a_bEn").value,imgs:wimg.slice()};
-if(ed.a){Object.assign(arts.find(a=>a.id==ed.a),o);lg("l_artE",tAr||tEn)}else{o.id=Date.now();o.d=new Date().toISOString();arts.push(o);lg("l_artA",tAr||tEn)}
+const o={tAr,tEn,sAr:val("a_sAr"),sEn:val("a_sEn"),bAr:$("#a_bAr").value,bEn:$("#a_bEn").value,pub:readPub("a_p"),imgs:wimg.slice()};
+if(ed.a){Object.assign(arts.find(a=>a.id==ed.a),o);lg("l_artE",tAr||tEn)}else{o.id=Date.now();o.d=new Date(o.pub||Date.now()).toISOString();arts.push(o);lg("l_artA",tAr||tEn)}
 if(!save("arts",arts))toast(t("full"));else toast(t("saved"));ed.a=null;wimg=[];render()}}
 /* events */
 function dE(){const x=ed.e?evs.find(a=>a.id==ed.e):{};
-$("#dc").innerHTML=`<h3 style="margin-bottom:12px">${esc(t(ed.e?"editE":"addE"))}</h3><div class="two"><div>${fld("e_tAr","tAr",x.tAr)}${fld("e_wAr","wAr",x.wAr)}${fld("e_dAr","dAr",x.dAr,4)}</div><div>${fld("e_tEn","tEn",x.tEn)}${fld("e_wEn","wEn",x.wEn)}${fld("e_dEn","dEn",x.dEn,4)}</div></div><label class="fl">${esc(t("type"))}</label><select id="e_k">${["ek1","ek2","ek3","ek4"].map(k=>`<option value="${k}"${x.k==k?" selected":""}>${esc(t(k))}</option>`).join("")}</select>${imgUI()}<div class="row"><button class="btn" id="sv">${esc(t(ed.e?"save":"publish"))}</button>${ed.e?`<button class="btn g" data-a="cancel">${esc(t("cancel"))}</button>`:""}</div><h3 style="margin:22px 0 6px">${esc(t("list"))}</h3>${evs.slice().reverse().map(a=>`<div class="lst"><span>${esc(L2(a,"t"))}</span><span>${pills(a.id,"edE","delE")}</span></div>`).join("")||`<p style="color:var(--mut)">${esc(t("none"))}</p>`}`;
+$("#dc").innerHTML=`<h3 style="margin-bottom:12px">${esc(t(ed.e?"editE":"addE"))}</h3><div class="two"><div>${fld("e_tAr","tAr",x.tAr)}${fld("e_wAr","wAr",x.wAr)}${fld("e_dAr","dAr",x.dAr,4)}</div><div>${fld("e_tEn","tEn",x.tEn)}${fld("e_wEn","wEn",x.wEn)}${fld("e_dEn","dEn",x.dEn,4)}</div></div><label class="fl">${esc(t("type"))}</label><select id="e_k">${["ek1","ek2","ek3","ek4"].map(k=>`<option value="${k}"${x.k==k?" selected":""}>${esc(t(k))}</option>`).join("")}</select><div class="srow"><b style="flex:1">${esc(t("regOnL"))}</b><label class="sw"><input type="checkbox" id="e_rg"${x.reg?" checked":""}><i></i></label></div>${fld("e_st","regSeats",x.seats||0)}${schedFld("e_p",x.pub)}${imgUI()}<div class="row"><button class="btn" id="sv">${esc(t(ed.e?"save":"publish"))}</button>${ed.e?`<button class="btn g" data-a="cancel">${esc(t("cancel"))}</button>`:""}</div><h3 style="margin:22px 0 6px">${esc(t("list"))}</h3>${evs.slice().reverse().map(a=>`<div class="lst"><span>${esc(L2(a,"t"))}${schedPill(a)}</span><span>${pills(a.id,"edE","delE")}</span></div>`).join("")||`<p style="color:var(--mut)">${esc(t("none"))}</p>`}`;
 bindImg();$("#sv").onclick=()=>{const tAr=val("e_tAr"),tEn=val("e_tEn");if(!tAr&&!tEn){toast(t("needT"));return}
-const o={tAr,tEn,wAr:val("e_wAr"),wEn:val("e_wEn"),dAr:$("#e_dAr").value,dEn:$("#e_dEn").value,k:$("#e_k").value,imgs:wimg.slice()};
+const o={tAr,tEn,wAr:val("e_wAr"),wEn:val("e_wEn"),dAr:$("#e_dAr").value,dEn:$("#e_dEn").value,k:$("#e_k").value,reg:$("#e_rg").checked,seats:Math.max(0,parseInt($("#e_st").value)||0),pub:readPub("e_p"),imgs:wimg.slice()};
 if(ed.e){Object.assign(evs.find(a=>a.id==ed.e),o);lg("l_evE",tAr||tEn)}else{o.id=Date.now();evs.push(o);lg("l_evA",tAr||tEn)}
 if(!save("evs",evs))toast(t("full"));else toast(t("saved"));ed.e=null;wimg=[];render()}}
 /* profile */
@@ -422,8 +494,8 @@ $("#bs").onclick=()=>{bio={ar:$("#b_ar").value,en:$("#b_en").value};save("bio",b
 $("#pi").onchange=e=>{upPhoto(e.target.files[0]);e.target.value=""};
 $("#pr").onclick=()=>{photo="";photoF="";save("photo","");save("photoF","");lg("l_pho");render()}}
 /* social */
-function dS(){$("#dc").innerHTML=`<h3>${esc(t("socH"))}</h3><p style="color:var(--mut);margin:4px 0 16px">${esc(t("socD"))}</p>${PL.map(p=>`<div class="srow">${ic(p,22)}<b>${esc(t("p_"+p))}</b><input id="u_${p}" placeholder="${esc(t("url"))}" value="${esc(soc[p].url)}"><label class="sw"><input type="checkbox" id="o_${p}"${soc[p].on?" checked":""}><i></i></label></div>`).join("")}<button class="btn" id="ss">${esc(t("save"))}</button>`;
-$("#ss").onclick=()=>{PL.forEach(p=>{soc[p]={on:$("#o_"+p).checked,url:$("#u_"+p).value.trim()}});save("soc",soc);lg("l_soc");toast(t("saved"));render()}}
+function dS(){$("#dc").innerHTML=`<h3>${esc(t("socH"))}</h3><p style="color:var(--mut);margin:4px 0 16px">${esc(t("socD"))}</p>${fld("site_u","siteU",siteUrl)}${PL.map(p=>`<div class="srow">${ic(p,22)}<b>${esc(t("p_"+p))}</b><input id="u_${p}" placeholder="${esc(t("url"))}" value="${esc(soc[p].url)}"><label class="sw"><input type="checkbox" id="o_${p}"${soc[p].on?" checked":""}><i></i></label></div>`).join("")}<button class="btn" id="ss">${esc(t("save"))}</button>`;
+$("#ss").onclick=()=>{siteUrl=$("#site_u").value.trim();save("site",siteUrl);PL.forEach(p=>{soc[p]={on:$("#o_"+p).checked,url:$("#u_"+p).value.trim()}});save("soc",soc);lg("l_soc");toast(t("saved"));render()}}
 /* log */
 function dL(){const l=logs.filter(x=>me.role=="super"||x.r!="super").slice().reverse();
 $("#dc").innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>${esc(t("logH"))} (${l.length})</h3>${me.role=="super"?`<button class="btn g" id="lcl">${esc(t("clr"))}</button>`:""}</div><div class="tw"><table><tr><th>${esc(t("hTime"))}</th><th>${esc(t("hUser"))}</th><th>${esc(t("hAct"))}</th><th>${esc(t("hDet"))}</th></tr>${l.map(x=>`<tr><td>${new Date(x.at).toLocaleString(loc())}</td><td>${esc(x.u=="visitor"?t("visitor"):x.u)}</td><td>${esc(t(x.a))}</td><td>${esc(x.d)}</td></tr>`).join("")||`<tr><td colspan="4" style="color:var(--mut)">${esc(t("noLog"))}</td></tr>`}</table></div>`;
@@ -432,19 +504,131 @@ if(me.role=="super")$("#lcl").onclick=()=>{logs=[];save("logs",logs);lg("l_clr")
 function dX(){if(me.role!="super")return;$("#dc").innerHTML=`<h3>${esc(t("txH"))}</h3><p style="color:var(--mut);margin:4px 0 14px">${esc(t("txD"))}</p>${EK.map(k=>`<div class="trow"><small>${k}</small><input data-k="${k}" data-l="ar" value="${esc((ov.ar&&ov.ar[k])||T.ar[k])}"><input data-k="${k}" data-l="en" value="${esc((ov.en&&ov.en[k])||T.en[k])}" dir="ltr"></div>`).join("")}<div class="row" style="margin-top:14px"><button class="btn" id="xs">${esc(t("txSave"))}</button><button class="btn g" id="xr">${esc(t("txRst"))}</button></div>`;
 $("#xs").onclick=()=>{const n={ar:{},en:{}};$$("#dc [data-k]").forEach(i=>{if(i.value!==T[i.dataset.l][i.dataset.k])n[i.dataset.l][i.dataset.k]=i.value});ov=n;save("ov",ov);lg("l_txt");toast(t("saved"));render()};
 $("#xr").onclick=()=>{ov={ar:{},en:{}};save("ov",ov);lg("l_rst");render()}}
-/* superadmin: accounts + sections */
-function dC(){if(me.role!="super")return;const S=[["stats","sc_stats"],["about","mAbout"],["art","mArt"],["ev","mEv"],["gal","mGal"],["con","mCon"]];
-$("#dc").innerHTML=`<h3 style="margin-bottom:10px">${esc(t("accH"))}</h3><label class="fl">${esc(t("accU"))}</label><input id="pu" value="${esc(acc2.au)}" autocomplete="off"><label class="fl">${esc(t("accA"))}</label><input id="pa" type="password" autocomplete="new-password"><div class="srow"><b style="flex:1">${esc(t("accOn"))}</b><label class="sw"><input type="checkbox" id="po"${acc2.aon?" checked":""}><i></i></label></div><label class="fl">${esc(t("accS"))}</label><input id="ps" type="password" autocomplete="new-password"><h3 style="margin:18px 0 10px">${esc(t("secH"))}</h3>${S.map(s=>`<div class="srow"><b style="flex:1">${esc(t(s[1]))}</b><label class="sw"><input type="checkbox" id="s_${s[0]}"${sec[s[0]]!==0?" checked":""}><i></i></label></div>`).join("")}<button class="btn" id="cs2">${esc(t("save"))}</button>`;
-$("#cs2").onclick=()=>{const a=$("#pa").value,s=$("#ps").value,u=$("#pu").value.trim();if(!u||/\s/.test(u)||u.toLowerCase()=="superadmin"){toast(t("badU"));return}acc2.au=u;acc2.aon=$("#po").checked;if(a)acc2.ap=a;if(s)acc2.sp=s;save("acc2",acc2);lg("l_acc");S.forEach(x=>{sec[x[0]]=$("#s_"+x[0]).checked?1:0});save("sec",sec);lg("l_sec");toast(t("saved"));render()}}
+/* Site section visibility; authentication and account management move to Supabase Auth. */
+function dC(){if(me.role!="super")return;const S=[["stats","sc_stats"],["qod","qodH"],["about","mAbout"],["art","mArt"],["ev","mEv"],["vid","mVid"],["gal","mGal"],["con","mCon"]];
+ $("#dc").innerHTML=`<h3 style="margin-bottom:10px">${esc(t("accH"))}</h3><p style="color:var(--mut);line-height:1.8;margin:4px 0 16px">${lang=="ar"?"إدارة الحسابات وكلمات المرور ستُنقل إلى Supabase Auth. لن تُخزّن كلمات المرور أو أدوار المستخدمين داخل المتصفح.":"Accounts, passwords and user roles will be managed through Supabase Auth. Passwords and roles will not be stored in browser code."}</p><h3 style="margin:18px 0 10px">${esc(t("secH"))}</h3>${S.map(s=>`<div class="srow"><b style="flex:1">${esc(t(s[1]))}</b><label class="sw"><input type="checkbox" id="s_${s[0]}"${sec[s[0]]!==0?" checked":""}><i></i></label></div>`).join("")}<button class="btn" id="cs2">${esc(t("save"))}</button>`;
+ $("#cs2").onclick=()=>{S.forEach(x=>{sec[x[0]]=$("#s_"+x[0]).checked?1:0});save("sec",sec);lg("l_sec");toast(t("saved"));render()}}
+/* scheduled publishing, videos, quote of the day */
+const vis=x=>!x.pub||x.pub<=Date.now();
+const pubVal=ms=>ms?new Date(ms-new Date(ms).getTimezoneOffset()*6e4).toISOString().slice(0,16):"";
+const schedFld=(id,ms)=>`<label class="fl">${esc(t("pubL"))}</label><input type="datetime-local" id="${id}" value="${pubVal(ms)}"><p style="color:var(--mut);font-size:.82rem;margin:-6px 0 12px">${esc(t("pubD"))}</p>`;
+const readPub=id=>{const v=$("#"+id).value;return v?(new Date(v).getTime()||0):0};
+const schedPill=a=>a.pub&&a.pub>Date.now()?` <span class="pill no">${esc(t("schedP"))}: ${new Date(a.pub).toLocaleString(loc())}</span>`:"";
+const ytId=u=>{const m=String(u||"").trim().match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);return m?m[1]:""};
+let vidAll=false,curV=null,lastVis=0;
+const visSig=()=>[arts,evs,vids].map(a=>a.filter(vis).length).join("-");
+lastVis=visSig();setInterval(()=>{const g=visSig();if(g!==lastVis){lastVis=g;drawArts();drawEvs();drawVids();obs()}},10000);
+function drawVids(){const l=vids.filter(vis).slice().reverse(),v=vidAll?l:l.slice(0,3);
+$("#vl").innerHTML=l.length?v.map(x=>`<div class="glass vc2 rv" data-vid="${x.id}"><div class="vposter"><span class="pp">${ic("play",38)}</span><i class="vln"></i></div><div class="bd"><h3>${esc(L2(x,"t"))}</h3><p>${esc(L2(x,"d"))}</p></div></div>`).join(""):`<div class="glass empty rv" style="grid-column:1/-1">${ic("play",34)}<b>${esc(t("vidE"))}</b></div>`;
+moreBtn($("#vmw"),l.length,vidAll,"vmb")}
+$("#vmw").addEventListener("click",e=>{if(e.target.closest("#vmb")){vidAll=!vidAll;drawVids();obs();if(!vidAll)$("#videos").scrollIntoView({behavior:"smooth"})}});
+function vOpen(id){const v=vids.find(x=>x.id==id);if(!v)return;curV=v;$("#vdt").textContent=L2(v,"t");$("#vdd").textContent=L2(v,"d");$("#vdp").innerHTML=`<div class="vposter"><span class="pp">${ic("play",44)}</span></div>`;$("#vdyt").href="https://www.youtube.com/watch?v="+ytId(v.u);$("#vdm").classList.add("on")}
+$("#vdplay").onclick=()=>{if(curV)$("#vdp").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(curV.u)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" title="video"></iframe>`};
+const vClose=()=>{$("#vdp").innerHTML="";$("#vdm").classList.remove("on")};
+$("#vdc").onclick=vClose;$("#vdm").onclick=e=>{if(e.target.id=="vdm")vClose()};
+function dY(){const x=ed.y?vids.find(a=>a.id==ed.y)||{}:{};
+$("#dc").innerHTML=`<h3 style="margin-bottom:12px">${esc(t(ed.y?"editV":"addV"))}</h3>${fld("y_u","vidUrl",x.u)}<div class="two"><div>${fld("y_tAr","tAr",x.tAr)}${fld("y_dAr","dAr",x.dAr,3)}</div><div>${fld("y_tEn","tEn",x.tEn)}${fld("y_dEn","dEn",x.dEn,3)}</div></div>${schedFld("y_p",x.pub)}<div class="row"><button class="btn" id="sv">${esc(t(ed.y?"save":"publish"))}</button>${ed.y?`<button class="btn g" data-a="cancel">${esc(t("cancel"))}</button>`:""}</div><h3 style="margin:22px 0 6px">${esc(t("list"))}</h3>${vids.slice().reverse().map(a=>`<div class="lst"><span>${esc(L2(a,"t"))}${schedPill(a)}</span><span>${pills(a.id,"edY","delY")}</span></div>`).join("")||`<p style="color:var(--mut)">${esc(t("none"))}</p>`}`;
+$("#sv").onclick=()=>{const u=val("y_u");if(!ytId(u)){toast(t("vidBad"));return}const tAr=val("y_tAr"),tEn=val("y_tEn");if(!tAr&&!tEn){toast(t("needT"));return}
+const o={u,tAr,tEn,dAr:$("#y_dAr").value,dEn:$("#y_dEn").value,pub:readPub("y_p")};
+if(ed.y){Object.assign(vids.find(a=>a.id==ed.y),o);lg("l_vidE",tAr||tEn)}else{o.id=Date.now();vids.push(o);lg("l_vidA",tAr||tEn)}
+save("vids",vids);ed.y=null;toast(t("saved"));render()}}
+const QB=[["الاستثمار في الإنسان هو أربح استثمار.", "Investing in people is the most rewarding investment."], ["كل قائد عظيم بدأ بخطوة صغيرة وقرار شجاع.", "Every great leader started with a small step and a brave decision."], ["المهارة تُبنى بالممارسة لا بالانتظار.", "Skills are built by practice, not by waiting."], ["الشباب ليسوا مستقبل الوطن فقط، بل هم حاضره.", "Youth are not only the future of a nation, they are its present."], ["التعلّم الذي لا يتحول إلى عمل يبقى مجرد فكرة.", "Learning that never becomes action remains just an idea."], ["الفريق المتعاون يحقق ما يعجز عنه الأفراد منفردين.", "A collaborating team achieves what individuals cannot achieve alone."], ["الثقة بالنفس تبدأ حين تقول: سأحاول.", "Confidence begins the moment you say: I will try."], ["الأخطاء دروس مدفوعة مسبقًا، فاستفد منها.", "Mistakes are prepaid lessons; make use of them."], ["اسأل كثيرًا، وتعلّم أكثر، وشارك ما تعلمته.", "Ask a lot, learn more, and share what you learn."], ["الإصرار يحوّل المستحيل إلى مسألة وقت.", "Persistence turns the impossible into a matter of time."], ["من يزرع الأمل في غيره يحصده في نفسه.", "Whoever plants hope in others harvests it in himself."], ["التميّز عادة يومية وليس حدثًا عابرًا.", "Excellence is a daily habit, not a passing event."], ["أفضل وقت للبدء هو الآن.", "The best time to start is now."], ["القيادة خدمة قبل أن تكون منصبًا.", "Leadership is service before it is a position."], ["كل شيء جديد تتعلمه يمنحك نسخة أفضل من نفسك.", "Everything new you learn gives you a better version of yourself."], ["الحلم بلا خطة أمنية، والخطة بلا عمل ورق.", "A dream without a plan is a wish, and a plan without action is paper."], ["استمع لتفهم، لا لترد فقط.", "Listen to understand, not just to reply."], ["التمكين الحقيقي أن تمنح غيرك الأدوات ثم تثق به.", "True empowerment is giving others the tools, then trusting them."], ["كل يوم فرصة جديدة لتصبح أقوى مما كنت.", "Every day is a new chance to become stronger than you were."], ["العلم يرفع صاحبه، والعمل يثبّته.", "Knowledge lifts a person, and work makes it last."], ["الاختلاف في الآراء ثروة إذا أحسنّا إدارته.", "Differences of opinion are a treasure if we manage them well."], ["ابدأ بما تملك، وسيأتيك ما تحتاج.", "Start with what you have, and what you need will follow."], ["الصبر مع العمل يصنعان النتائج.", "Patience together with work creates results."], ["شاب واثق بمهاراته يستطيع أن يغيّر مجتمعه.", "A young person confident in their skills can change their community."]];
+const IV={h1:36e5,h6:216e5,h12:432e5,d1:864e5,d7:6048e5};
+const qAll=()=>QB.map((q,i)=>{const o=qs.ov[i]||{};return{k:"b"+i,b:1,i,qAr:o.qAr!=null?o.qAr:q[0],qEn:o.qEn!=null?o.qEn:q[1],au:o.au||"",off:qs.hid.includes(i),ed:!!qs.ov[i]}}).concat(cq.map(c=>({k:"c"+c.id,c:1,id:c.id,qAr:c.qAr||"",qEn:c.qEn||"",au:c.au||"",off:!!c.off,pub:c.pub||0,exp:c.exp||0})));
+const qTx=x=>lang=="ar"?(x.qAr||x.qEn):(x.qEn||x.qAr);
+const qOk=(x,n)=>!x.off&&(!x.pub||x.pub<=n)&&(!x.exp||x.exp>n);
+const qSeed=Math.floor(Math.random()*1e9);
+function qPick(){const n=Date.now(),a=qAll();
+if(qs.pin&&(!qs.pinTo||qs.pinTo>n)){const p=a.find(x=>x.k==qs.pin);if(p)return p}
+let l=a.filter(x=>qOk(x,n));if(qs.src=="mine")l=l.filter(x=>x.c);else if(qs.src=="built")l=l.filter(x=>x.b);
+if(!l.length)return null;
+if(qs.iv=="rnd")return l[qSeed%l.length];
+const I=IV[qs.iv]||IV.d1,c=Math.floor((n-new Date().getTimezoneOffset()*6e4-qs.hr*36e5)/I);return l[((c%l.length)+l.length)%l.length]}
+const qVis=q=>{const n=Date.now();return !!q&&sec.qod!==0&&(!qs.from||qs.from<=n)&&(!qs.to||qs.to>n)};
+let qLast="";const qKey=()=>{const q=qPick();return(q?q.k+(q.qAr||"")+(q.qEn||""):"-")+qVis(q)};
+function drawQod(){const q=qPick(),box=$("#qod"),qb=$("#qod .qod");qLast=qKey();
+box.style.display=qVis(q)?"":"none";if(!q)return;
+qb.classList.toggle("na",!qs.an);qb.classList.remove("fs-s","fs-l");if(qs.fs=="s")qb.classList.add("fs-s");if(qs.fs=="l")qb.classList.add("fs-l");
+$("#qml").innerHTML=qs.qi?ic("quote",44):"";$(".qh",qb).style.display=qs.hh?"":"none";
+const tx=qTx(q);$("#qt").innerHTML=tx.split(" ").map((w,i)=>`<span style="animation-delay:${i*70}ms">${esc(w)}</span>`).join(" ");
+$("#qa").textContent=q.au?"— "+q.au:""}
+setInterval(()=>{if(qKey()!==qLast)drawQod()},30000);
+const qFmt=ms=>new Date(ms).toLocaleString(loc(),{dateStyle:"medium",timeStyle:"short"});
+const qMs=id=>{const e=$("#"+id);return e&&e.value?(+new Date(e.value)||0):0};
+const qCut=(x,n)=>{x=String(x||"");return x.length>n?x.slice(0,n)+"…":x};
+function qInfo(){const q=qPick(),n=Date.now();if(!q)return esc(t("qsEmpty"));
+let r=esc(t("qCur"))+": <b>"+esc(qCut(qTx(q),70))+"</b>";
+if(qs.pin&&q.k==qs.pin)r+=" — "+esc(t("qsPinned"))+(qs.pinTo?" → "+esc(qFmt(qs.pinTo)):"");
+else if(qs.iv=="rnd")r+=" — "+esc(t("qsRnd"));
+else{const I=IV[qs.iv]||IV.d1,o=new Date().getTimezoneOffset()*6e4,c=Math.floor((n-o-qs.hr*36e5)/I);r+=" — "+esc(t("qsNext"))+" "+esc(qFmt((c+1)*I+qs.hr*36e5+o))}
+if(!qVis(q))r+=" ("+esc(t("qsHidNow"))+")";return r}
+function qsApply(){const g=id=>$("#"+id),f=qMs("qs_f"),x=qMs("qs_t");
+if(f&&x&&x<=f){toast(t("badR"));dK();return}
+sec.qod=g("qs_on").checked?1:0;save("sec",sec);
+qs.iv=g("qs_iv").value;qs.hr=+g("qs_hr").value||0;qs.src=g("qs_src").value;qs.pin=g("qs_pin").value;qs.pinTo=qs.pin?qMs("qs_pt"):0;qs.from=f;qs.to=x;
+qs.hh=g("qs_hh").checked?1:0;qs.qi=g("qs_qi").checked?1:0;qs.an=g("qs_an").checked?1:0;qs.fs=g("qs_fs").value;
+save("qs",qs);lg("l_qS");toast(t("saved"));drawQod();g("qinf").innerHTML=qInfo()}
+function dK(){const a=qAll(),n=Date.now(),cur=qPick(),x=ed.k?a.find(y=>y.k==ed.k):null,sw=(id,k,on)=>`<div class="srow"><b style="flex:1">${esc(t(k))}</b><label class="sw"><input type="checkbox" id="${id}"${on?" checked":""}><i></i></label></div>`,
+sel=(id,k,o,v)=>`<label class="fl">${esc(t(k))}</label><select id="${id}">${o.map(y=>`<option value="${y[0]}"${String(y[0])==String(v)?" selected":""}>${esc(y[1])}</option>`).join("")}</select>`,dt=(id,k,ms)=>`<label class="fl">${esc(t(k))}</label><input type="datetime-local" id="${id}" value="${pubVal(ms)}">`;
+const settings=`<div class="glass qcard" id="qsx"><h3 style="margin-bottom:6px">${esc(t("qsH"))}</h3><p id="qinf" style="color:var(--mut);margin:0 0 14px;font-size:.92rem">${qInfo()}</p>
+${sw("qs_on","qsShow",sec.qod!==0)}
+<div class="two"><div>${sel("qs_iv","qsIv",[["h1",t("qiH1")],["h6",t("qiH6")],["h12",t("qiH12")],["d1",t("qiD1")],["d7",t("qiD7")],["rnd",t("qiR")]],qs.iv)}</div>
+<div>${sel("qs_hr","qsHr",Array.from({length:24},(_,h)=>[h,String(h).padStart(2,"0")+":00"]),qs.hr)}</div></div>
+<div class="two"><div>${sel("qs_src","qsSrc",[["all",t("qsrAll")],["mine",t("qsrMine")],["built",t("qsrBuilt")]],qs.src)}</div>
+<div>${sel("qs_pin","qsPin",[["",t("qsAuto")]].concat(a.map(y=>[y.k,qCut(qTx(y),48)])),qs.pin)}</div></div>
+<div class="two"><div>${dt("qs_pt","qsPinTo",qs.pinTo)}</div><div></div></div>
+<div class="two"><div>${dt("qs_f","qsFrom",qs.from)}</div><div>${dt("qs_t","qsTo",qs.to)}</div></div>
+<div style="margin-top:14px">${sw("qs_hh","qsHh",qs.hh)}${sw("qs_qi","qsQi",qs.qi)}${sw("qs_an","qsAn",qs.an)}</div>
+${sel("qs_fs","qsFs",[["s",t("qfS")],["m",t("qfM")],["l",t("qfL")]],qs.fs)}
+<p style="color:var(--mut);font-size:.82rem;margin:10px 0 0">${esc(t("qsAuto2"))}</p></div>`;
+const form=`<div class="glass qcard"><h3 style="margin-bottom:8px">${esc(t(x?"qEdT":"qAdd"))}</h3><p style="color:var(--mut);margin:0 0 12px;font-size:.9rem">${esc(t("qNote"))}</p><div class="two"><div>${fld("k_ar","qAr",x?x.qAr:"",3)}</div><div>${fld("k_en","qEn",x?x.qEn:"",3)}</div></div>${fld("k_au","qAu",x?x.au:"")}${!x||x.c?`<div class="two"><div>${dt("k_p","qFromL",x?x.pub:0)}</div><div>${dt("k_x","qToL",x?x.exp:0)}</div></div>`:""}<div class="row"><button class="btn" id="kb">${esc(t(x?"save":"publish"))}</button>${x?`<button class="btn g" data-a="cancel">${esc(t("cancel"))}</button>`:""}</div></div>`;
+const badge=y=>{let r="";if(y.off)r+=`<span class="qbd">${esc(t("qOff"))}</span>`;else if(y.pub&&y.pub>n)r+=`<span class="qbd">${esc(t("qSch"))} · ${esc(qFmt(y.pub))}</span>`;else if(y.exp&&y.exp<=n)r+=`<span class="qbd">${esc(t("qEnd"))}</span>`;
+if(cur&&y.k==cur.k)r+=`<span class="qbd hot">${esc(t("qCur"))}</span>`;if(qs.pin==y.k)r+=`<span class="qbd hot">${esc(t("qPinB"))}</span>`;if(y.ed)r+=`<span class="qbd">${esc(t("qEdited"))}</span>`;return r};
+const row=y=>`<div class="lst qrow"><span class="qtx">${esc(qCut(qTx(y),110))}${badge(y)}</span><span><span class="pill" data-a="qEd" data-id="${y.k}">${esc(t("edit"))}</span><span class="pill" data-a="qTg" data-id="${y.k}">${esc(t(y.off?"qShowB":"qHide"))}</span><span class="pill" data-a="qPn" data-id="${y.k}">${esc(t(qs.pin==y.k?"qUnpin":"qPinB"))}</span>${y.ed?`<span class="pill" data-a="qRs" data-id="${y.k}">${esc(t("qRst"))}</span>`:""}${y.c?`<span class="pill" data-a="delK" data-id="${y.id}">${esc(t("del"))}</span>`:""}</span></div>`;
+$("#dc").innerHTML=settings+form+`<h3 style="margin:20px 0 6px">${esc(t("qAll"))} (${a.length})</h3>${a.filter(y=>y.c).reverse().concat(a.filter(y=>y.b)).map(row).join("")}`;
+$("#qsx").onchange=qsApply;
+$("#kb").onclick=()=>{const q1=val("k_ar"),e=val("k_en"),au=val("k_au");if(!q1&&!e){toast(t("needT"));return}
+const p=qMs("k_p"),z=qMs("k_x");if(p&&z&&z<=p){toast(t("badR"));return}
+if(x&&x.b){qs.ov[x.i]={qAr:q1,qEn:e,au};save("qs",qs);lg("l_qE",q1||e)}
+else if(x){const c=cq.find(y=>y.id==x.id);if(c){c.qAr=q1;c.qEn=e;c.au=au;c.pub=p;c.exp=z;save("cq",cq);lg("l_qE",q1||e)}}
+else{cq.push({id:Date.now(),qAr:q1,qEn:e,au,pub:p,exp:z});save("cq",cq);lg("l_qA",q1||e)}
+ed.k=null;toast(t("saved"));drawDash();drawQod()}}
+/* registrations, reviews, share */
+const waNum=()=>{const v=((soc.whatsapp&&soc.whatsapp.url)||"").trim();if(!v)return"";const m=v.match(/wa\.me\/(\d+)/);if(m)return m[1];return/^[+\d\s-]+$/.test(v)?v.replace(/\D/g,""):""};
+const waLink=msg=>{const n=waNum();return n?`https://wa.me/${n}?text=${encodeURIComponent(msg)}`:""};
+const taken=id=>regs.filter(r=>r.eid==id).length;
+const seatsLeft=v=>v.seats>0?Math.max(0,v.seats-taken(v.id)):null;
+function regBtn(v){if(!v.reg)return"";const l=seatsLeft(v),f=l===0;return`<div class="rgw"><button class="btn rg" data-reg="${v.id}"${f?" disabled":""}>${esc(t(f?"regFull":"regBtn"))}</button>${l!==null&&!f?` <small>${esc(t("regLeft"))}: ${l}</small>`:""}</div>`}
+function openReg(id){const v=evs.find(x=>x.id==id);if(!v)return;$("#rmt").textContent=t("regTitle")+": "+L2(v,"t");
+$("#rmb").innerHTML=`<input id="rn" placeholder="${esc(t("fName"))}"><input id="rp" placeholder="${esc(t("fPhone"))}"><input id="re" type="email" placeholder="${esc(t("fEmail"))}"><div class="row"><button class="btn" id="rsub">${esc(t("regBtn"))}</button><button class="btn g" id="rcx">${esc(t("cancel"))}</button></div>`;
+$("#rcx").onclick=()=>$("#rm").classList.remove("on");
+$("#rsub").onclick=()=>{const n=$("#rn").value.trim(),p=$("#rp").value.trim(),em=$("#re").value.trim();if(!n||!p){toast(t("fFill"));return}if(em&&!EM.test(em)){toast(t("badE"));return}
+if(seatsLeft(v)===0){toast(t("regFull"));return}
+if(regs.some(r=>r.eid==v.id&&r.p.replace(/\D/g,"")==p.replace(/\D/g,""))){toast(t("regDup"));return}
+regs.push({id:Date.now(),eid:v.id,n,p,e:em,at:new Date().toISOString()});save("evregs",regs);lg("l_regA",n+" — "+L2(v,"t"));drawEvs();obs();
+const wl=waLink(`${t("regWaMsg")}: ${L2(v,"t")}\n${n} — ${p}${em?" — "+em:""}`);
+$("#rmb").innerHTML=`<p style="margin-bottom:6px;font-weight:700">${esc(t("regOk"))}</p><p style="color:var(--mut);margin-bottom:14px">${esc(t("regNote"))}</p><div class="row">${wl?`<a class="btn" href="${esc(wl)}" target="_blank" rel="noopener noreferrer">${esc(t("regWa"))}</a>`:""}<button class="btn g" id="rcx2">${esc(t("close"))}</button></div>`;$("#rcx2").onclick=()=>$("#rm").classList.remove("on")};
+$("#rm").classList.add("on")}
+$("#rm").onclick=e=>{if(e.target.id=="rm")$("#rm").classList.remove("on")};
+let qf="";
+function dQ(){const rows=regs.filter(r=>!qf||String(r.eid)===String(qf)).slice().reverse().map(r=>{const v=evs.find(x=>x.id==r.eid);return`<tr><td>${esc(v?L2(v,"t"):"—")}</td><td>${esc(r.n)}</td><td>${esc(r.p)}</td><td>${r.e&&EM.test(r.e)?`<a href="mailto:${esc(r.e)}" style="color:#ff6b7d">${esc(r.e)}</a>`:"—"}</td><td>${new Date(r.at).toLocaleDateString(loc())}</td><td><span class="pill" data-a="delQ" data-id="${r.id}">${esc(t("del"))}</span></td></tr>`}).join("");
+$("#dc").innerHTML=`<div class="row" style="margin-bottom:12px"><select id="q_f" style="max-width:340px;margin:0"><option value="">${esc(t("regAll"))}</option>${evs.map(v=>`<option value="${v.id}"${String(qf)===String(v.id)?" selected":""}>${esc(L2(v,"t"))} (${taken(v.id)}${v.seats?" / "+v.seats:""})</option>`).join("")}</select><b>${regs.filter(r=>!qf||String(r.eid)===String(qf)).length} ${esc(t("regCount"))}</b></div><div class="tw"><table><tr><th>${esc(t("hEvent"))}</th><th>${esc(t("fName"))}</th><th>${esc(t("fPhone"))}</th><th>${esc(t("hEmail"))}</th><th>${esc(t("hDate"))}</th><th></th></tr>${rows||`<tr><td colspan="6" style="color:var(--mut)">${esc(t("noReg"))}</td></tr>`}</table></div>`;
+$("#q_f").onchange=e=>{qf=e.target.value;dQ()}}
+function drawShare(a){const u=(siteUrl||location.href.split("#")[0])+"#article-"+a.id,ti=L2(a,"t"),tx=encodeURIComponent(ti),uu=encodeURIComponent(u);
+const L=[["whatsapp","https://wa.me/?text="+encodeURIComponent(ti+" "+u),"p_whatsapp"],["x","https://twitter.com/intent/tweet?text="+tx+"&url="+uu,"p_x"],["facebook","https://www.facebook.com/sharer/sharer.php?u="+uu,"p_facebook"],["linkedin","https://www.linkedin.com/sharing/share-offsite/?url="+uu,"p_linkedin"],["send","https://t.me/share/url?url="+uu+"&text="+tx,"pTg"]];
+$("#ashr").innerHTML=`<div class="shl">${esc(t("shareT"))}</div><div class="row">${L.map(x=>`<a class="shb" href="${esc(x[1])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t(x[2]))}">${ic(x[0],20)}</a>`).join("")}<button class="shb" id="shc" aria-label="${esc(t("copyL"))}">${ic("link",20)}</button>${navigator.share?`<button class="shb" id="shn" aria-label="${esc(t("shareT"))}">${ic("share",20)}</button>`:""}</div>`;
+const done=()=>toast(t("copied")),fb=()=>{const x=document.createElement("textarea");x.value=u;document.body.appendChild(x);x.select();try{document.execCommand("copy");done()}catch(e){}x.remove()};
+$("#shc").onclick=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done).catch(fb);else fb()};
+if($("#shn"))$("#shn").onclick=()=>{try{navigator.share({title:ti,url:u})}catch(e){}}}
 /* breaking news + notifications */
-const live=n=>n.on&&(!n.exp||n.exp>Date.now());
+const live=n=>n.on&&(!n.exp||n.exp>Date.now())&&(!n.pub||n.pub<=Date.now());
 const lk=u=>{u=(u||"").trim();return u?(/^https?:\/\//i.test(u)?u:"https://"+u):""};
 function drawBn(){const a=news.filter(live).sort((x,y)=>y.ts-x.ts),b=$("#bn");if(!a.length||bnClosed){b.hidden=true;return}b.hidden=false;const d=lang=="ar"?"rtl":"ltr";
 $("#bnt").innerHTML=a.map(n=>{const x=esc(L2(n,"t")),l=lk(n.link);return l?`<a dir="${d}" href="${esc(l)}" target="_blank" rel="noopener noreferrer">${x}</a>`:`<span dir="${d}">${x}</span>`}).join('<i class="sep"></i>');
 $("#bnt").style.animationDuration=Math.max(16,a.reduce((s,n)=>s+L2(n,"t").length,0)*.17+10)+"s"}
 $("#bnx").onclick=()=>{bnClosed=true;drawBn()};
 $(".bnl").onclick=openInbox;
-const unread=()=>news.filter(n=>live(n)&&n.ts>nread).length;
+const unread=()=>news.filter(n=>live(n)&&(n.pub||n.ts)>nread).length;
 function drawBell(){const u=unread();$("#bell").innerHTML=ic("bell",22)+(u?`<span class="bdg">${u}</span>`:"");$("#bell").classList.toggle("ring",u>0);$("#bell").classList.toggle("subd",!!sub.on)}
 function drawInbox(){$("#nsw").checked=!!sub.on;$("#nst").textContent=t(sub.on?(sub.sys?"nOn":"nOnApp"):"nNote");const a=news.filter(live).sort((x,y)=>y.ts-x.ts);
 $("#nlist").innerHTML=a.length?a.map(n=>{const x=esc(L2(n,"t")),l=lk(n.link);return`<div class="nit"><small>${new Date(n.ts).toLocaleString(loc())}</small><div>${l?`<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">${x}</a>`:x}</div></div>`}).join(""):`<p style="color:var(--mut)">${esc(t("nNone"))}</p>`}
@@ -455,18 +639,17 @@ const fin=g=>{sub.sys=g=="granted";save("nsub",sub);drawInbox();drawBell();toast
 try{if(typeof Notification!="undefined"&&Notification.requestPermission){const r=Notification.requestPermission();(r&&r.then?r:Promise.resolve(Notification.permission)).then(fin).catch(()=>fin("denied"))}else fin("denied")}catch(e){fin("denied")}}
 $("#nsw").onchange=e=>{if(e.target.checked)enableNotif();else{sub={on:false,sys:false};save("nsub",sub);toast(t("nOff"));drawInbox();drawBell()}};
 function notify(n){const h=t("nBreak"),b=L2(n,"t");toast(h+": "+b,6000);if(sub.sys&&typeof Notification!="undefined"&&Notification.permission=="granted"){try{new Notification(h,{body:b})}catch(e){}}}
-function nChanged(lv){lastLive=news.filter(n=>n.on&&(!n.exp||n.exp>Date.now())).length;drawBn();drawBell();if($("#nb").classList.contains("on"))drawInbox();if(dashOn&&tab=="n")drawDash();
-if(lv&&sub.on){const f=news.filter(n=>live(n)&&n.push&&n.ts>nlast).sort((x,y)=>x.ts-y.ts);if(f.length){f.slice(-3).forEach(notify);nlast=f[f.length-1].ts;save("nlast",nlast)}}}
-function nSub(db){db.collection("news").limit(200).onSnapshot(q=>{news=q.docs.map(d=>d.data());save("news",news);nChanged(true)},()=>{})}
+function nChanged(lv){lastLive=news.filter(live).length;drawBn();drawBell();if($("#nb").classList.contains("on"))drawInbox();if(dashOn&&tab=="n")drawDash();
+if(lv&&sub.on){const f=news.filter(n=>live(n)&&n.push&&(n.pub||n.ts)>nlast).sort((x,y)=>(x.pub||x.ts)-(y.pub||y.ts));if(f.length){f.slice(-3).forEach(notify);nlast=f[f.length-1].pub||f[f.length-1].ts;save("nlast",nlast)}}}
 function nPut(it){const i=news.findIndex(a=>a.id==it.id);if(i<0)news.push(it);else news[i]=it;save("news",news);nChanged(false);
-if(ndb)ndb.collection("news").doc(String(it.id)).set(it).catch(()=>toast(t("nNoPerm"),4000))}
-function nDel(id){news=news.filter(a=>a.id!=id);save("news",news);nChanged(false);if(ndb)ndb.collection("news").doc(String(id)).delete().catch(()=>{})}
+}
+function nDel(id){news=news.filter(a=>a.id!=id);save("news",news);nChanged(false);}
 let lastLive=news.filter(live).length;
-setInterval(()=>{const c=news.filter(live).length;if(c!==lastLive){lastLive=c;drawBn();drawBell();if($("#nb").classList.contains("on"))drawInbox();if(dashOn&&tab=="n")drawDash()}},10000);
+setInterval(()=>{const c=news.filter(live).length;if(c!==lastLive){nChanged(true)}},10000);
 addEventListener("storage",e=>{if(e.key=="news"){news=load("news",[]);nChanged(true)}});
 function dN(){const x=ed.n?news.find(a=>a.id==ed.n)||{}:{on:true,push:true};
-$("#dc").innerHTML=`<h3 style="margin-bottom:8px">${esc(t(ed.n?"editN":"addN"))}</h3><div class="two"><div>${fld("n_tAr","nTa",x.tAr)}</div><div>${fld("n_tEn","nTe",x.tEn)}</div></div>${fld("n_l","nLink",x.link)}<label class="fl">${esc(t("nExp"))}</label><input type="datetime-local" id="n_x" value="${x.exp?new Date(x.exp-new Date(x.exp).getTimezoneOffset()*6e4).toISOString().slice(0,16):""}"><p style="color:var(--mut);font-size:.82rem;margin:-6px 0 12px">${esc(t("nExpD"))}</p><div class="srow"><b style="flex:1">${esc(t("nActive"))}</b><label class="sw"><input type="checkbox" id="n_on"${x.on?" checked":""}><i></i></label></div><div class="srow"><b style="flex:1">${esc(t("nPush"))}</b><label class="sw"><input type="checkbox" id="n_pu"${x.push?" checked":""}><i></i></label></div><div class="row"><button class="btn" id="sv">${esc(t(ed.n?"save":"publish"))}</button>${ed.n?`<button class="btn g" data-a="cancel">${esc(t("cancel"))}</button>`:""}</div><p style="color:var(--mut);font-size:.88rem;margin-top:10px">${esc(t(ndb?"nShared":"nLocalN"))}</p><h3 style="margin:18px 0 6px">${esc(t("list"))}</h3>${news.slice().sort((a,b)=>b.ts-a.ts).map(n=>`<div class="lst"><span>${esc(L2(n,"t"))} <span class="pill ${live(n)?"ok":"no"}">${esc(t(n.exp&&n.exp<=Date.now()?"nExpired":(n.on?"nOnL":"nOffL")))}</span>${n.exp?` <small style="color:var(--mut)">${esc(t("nEnds"))}: ${new Date(n.exp).toLocaleString(loc())}</small>`:""}</span><span><span class="pill" data-a="tgN" data-id="${n.id}">${esc(t(n.on?"nPause":"nResume"))}</span>${pills(n.id,"edN","delN")}</span></div>`).join("")||`<p style="color:var(--mut)">${esc(t("none"))}</p>`}`;
-$("#sv").onclick=()=>{const tAr=val("n_tAr"),tEn=val("n_tEn");if(!tAr&&!tEn){toast(t("nNeed"));return}const xv=$("#n_x").value,ex=xv?new Date(xv).getTime():0;if(xv&&(!ex||ex<=Date.now())){toast(t("nPast"));return}const o={tAr,tEn,link:val("n_l"),on:$("#n_on").checked,push:$("#n_pu").checked,exp:ex};
+$("#dc").innerHTML=`<h3 style="margin-bottom:8px">${esc(t(ed.n?"editN":"addN"))}</h3><div class="two"><div>${fld("n_tAr","nTa",x.tAr)}</div><div>${fld("n_tEn","nTe",x.tEn)}</div></div>${fld("n_l","nLink",x.link)}<label class="fl">${esc(t("nExp"))}</label><input type="datetime-local" id="n_x" value="${x.exp?new Date(x.exp-new Date(x.exp).getTimezoneOffset()*6e4).toISOString().slice(0,16):""}"><p style="color:var(--mut);font-size:.82rem;margin:-6px 0 12px">${esc(t("nExpD"))}</p>${schedFld("n_p",x.pub)}<div class="srow"><b style="flex:1">${esc(t("nActive"))}</b><label class="sw"><input type="checkbox" id="n_on"${x.on?" checked":""}><i></i></label></div><div class="srow"><b style="flex:1">${esc(t("nPush"))}</b><label class="sw"><input type="checkbox" id="n_pu"${x.push?" checked":""}><i></i></label></div><div class="row"><button class="btn" id="sv">${esc(t(ed.n?"save":"publish"))}</button>${ed.n?`<button class="btn g" data-a="cancel">${esc(t("cancel"))}</button>`:""}</div><p style="color:var(--mut);font-size:.88rem;margin-top:10px">${esc(t("nLocalN"))}</p><h3 style="margin:18px 0 6px">${esc(t("list"))}</h3>${news.slice().sort((a,b)=>b.ts-a.ts).map(n=>`<div class="lst"><span>${esc(L2(n,"t"))} <span class="pill ${live(n)?"ok":"no"}">${esc(t(n.pub&&n.pub>Date.now()?"schedP":(n.exp&&n.exp<=Date.now()?"nExpired":(n.on?"nOnL":"nOffL"))))}</span>${n.exp?` <small style="color:var(--mut)">${esc(t("nEnds"))}: ${new Date(n.exp).toLocaleString(loc())}</small>`:""}</span><span><span class="pill" data-a="tgN" data-id="${n.id}">${esc(t(n.on?"nPause":"nResume"))}</span>${pills(n.id,"edN","delN")}</span></div>`).join("")||`<p style="color:var(--mut)">${esc(t("none"))}</p>`}`;
+$("#sv").onclick=()=>{const tAr=val("n_tAr"),tEn=val("n_tEn");if(!tAr&&!tEn){toast(t("nNeed"));return}const xv=$("#n_x").value,ex=xv?new Date(xv).getTime():0;if(xv&&(!ex||ex<=Date.now())){toast(t("nPast"));return}const o={tAr,tEn,link:val("n_l"),on:$("#n_on").checked,push:$("#n_pu").checked,exp:ex,pub:readPub("n_p")};
 if(ed.n){const it=news.find(a=>a.id==ed.n);if(it){Object.assign(it,o);nPut(it)}lg("l_nE",tAr||tEn)}else{o.id=Date.now();o.ts=o.id;nPut(o);lg("l_nA",tAr||tEn)}
 ed.n=null;toast(t("saved"));drawDash()}}
 /* gallery admin */
@@ -476,14 +659,13 @@ $("#gf").onchange=e=>{const fs=[...e.target.files].slice(0,Math.max(0,40-gal.len
 if($("#gs"))$("#gs").onclick=()=>{$$("#dc [data-gc]").forEach(i=>{const g=gal.find(x=>x.id==i.dataset.gc);if(g)g["c"+i.dataset.l]=i.value});save("gal",gal);lg("l_galE");toast(t("saved"));render()}}
 /* visitors */
 const day=()=>new Date().toISOString().slice(0,10);
-let vstat=load("vstat",{vid:Math.random().toString(36).slice(2)+Date.now().toString(36),days:{},total:0}),vdb=null,vrows=[];
+let vstat=load("vstat",{vid:Math.random().toString(36).slice(2)+Date.now().toString(36),days:{},total:0});
 function countVisit(){let first=true;try{first=!sessionStorage.getItem("vs");sessionStorage.setItem("vs","1")}catch(e){first=!mem.vs;mem.vs=1}
 if(first){vstat.total++;vstat.days[day()]=(vstat.days[day()]||0)+1;save("vstat",vstat)}
-if(window.claude&&claude.use)claude.use("db").then(db=>{if(!db)return;vdb=db;ndb=db;nSub(db);if(first)db.collection("visits").add({vid:vstat.vid,day:day(),ts:Date.now()}).catch(()=>{});
-db.collection("visits").limit(5000).onSnapshot(q=>{vrows=q.docs.map(d=>d.data());if(dashOn&&tab=="v")drawDash()},()=>{})}).catch(()=>{})}
-function vStats(){const dd={};let total,uniq,today;if(vdb){const u=new Set();vrows.forEach(r=>{u.add(r.vid);dd[r.day]=(dd[r.day]||0)+1});total=vrows.length;uniq=u.size}else{Object.assign(dd,vstat.days);total=vstat.total;uniq=1}today=dd[day()]||0;return{total,uniq,today,dd}}
+/* Visitor persistence remains local until Supabase analytics tables are provisioned. */}
+function vStats(){const dd={};Object.assign(dd,vstat.days);const total=vstat.total,uniq=1,today=dd[day()]||0;return{total,uniq,today,dd}}
 function dV(){const s=vStats(),ds=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);ds.push([d,s.dd[d]||0])}const mx=Math.max(1,...ds.map(x=>x[1]));
-$("#dc").innerHTML=`<div class="vgrid">${[["vTot",s.total],["vUni",s.uniq],["vTod",s.today]].map(x=>`<div class="vc"><b>${x[1].toLocaleString(loc())}</b><small>${esc(t(x[0]))}</small></div>`).join("")}</div><h3 style="margin:20px 0 4px">${esc(t("v14"))}</h3><div class="bars">${ds.map(x=>`<div class="bc"><i style="height:${Math.round(x[1]/mx*100)}%" title="${x[0]}: ${x[1]}"></i><small>${x[0].slice(8)}</small></div>`).join("")}</div><p style="color:var(--mut);margin-top:14px;font-size:.9rem">${esc(t(vdb?"vShared":"vLocal"))}</p>`}
+$("#dc").innerHTML=`<div class="vgrid">${[["vTot",s.total],["vUni",s.uniq],["vTod",s.today]].map(x=>`<div class="vc"><b>${x[1].toLocaleString(loc())}</b><small>${esc(t(x[0]))}</small></div>`).join("")}</div><h3 style="margin:20px 0 4px">${esc(t("v14"))}</h3><div class="bars">${ds.map(x=>`<div class="bc"><i style="height:${Math.round(x[1]/mx*100)}%" title="${x[0]}: ${x[1]}"></i><small>${x[0].slice(8)}</small></div>`).join("")}</div><p style="color:var(--mut);margin-top:14px;font-size:.9rem">${esc(t("vLocal"))}</p>`}
 /* menu pinned on scroll */
 let lastY=0;addEventListener("scroll",()=>{const y=scrollY,m=$("#mn");m.classList.toggle("sc",y>30);if(m.classList.contains("open")&&Math.abs(y-lastY)>40)menu(false);lastY=y},{passive:true});
 /* dashboard actions */
@@ -495,9 +677,17 @@ else if(a=="delA")cf(b,()=>{const r=arts.find(x=>x.id==id);arts=arts.filter(x=>x
 else if(a=="edE"){ed.e=+id;wimg=(evs.find(x=>x.id==id).imgs||[]).slice();drawDash();scrollTo(0,0)}
 else if(a=="delE")cf(b,()=>{const r=evs.find(x=>x.id==id);evs=evs.filter(x=>x.id!=id);save("evs",evs);lg("l_evD",r?L2(r,"t"):"");toast(t("deleted"));render()});
 else if(a=="delG")cf(b,()=>{gal=gal.filter(x=>x.id!=id);save("gal",gal);lg("l_galD");toast(t("deleted"));render()});
+else if(a=="edY"){ed.y=+id;drawDash();scrollTo(0,0)}
+else if(a=="delY")cf(b,()=>{const r=vids.find(x=>x.id==id);vids=vids.filter(x=>x.id!=id);save("vids",vids);lg("l_vidD",r?L2(r,"t"):"");toast(t("deleted"));render()});
+else if(a=="qEd"){ed.k=id;drawDash();scrollTo(0,0)}
+else if(a=="qTg"){if(id[0]=="b"){const i=+id.slice(1),j=qs.hid.indexOf(i);if(j<0)qs.hid.push(i);else qs.hid.splice(j,1);save("qs",qs)}else{const c=cq.find(x=>x.id==id.slice(1));if(c){c.off=!c.off;save("cq",cq)}}lg("l_qT");drawDash();drawQod()}
+else if(a=="qPn"){qs.pin=qs.pin==id?"":id;qs.pinTo=0;save("qs",qs);lg("l_qS");drawDash();drawQod()}
+else if(a=="qRs"){delete qs.ov[+id.slice(1)];save("qs",qs);lg("l_qE");drawDash();drawQod()}
+else if(a=="delK")cf(b,()=>{const r=cq.find(x=>x.id==id);cq=cq.filter(x=>x.id!=id);if(qs.pin=="c"+id){qs.pin="";save("qs",qs)}save("cq",cq);lg("l_qD",r?(r.qAr||r.qEn):"");drawDash();drawQod()});
 else if(a=="edN"){ed.n=+id;drawDash();scrollTo(0,0)}
 else if(a=="delN")cf(b,()=>{const r=news.find(x=>x.id==id);nDel(id);lg("l_nD",r?L2(r,"t"):"");toast(t("deleted"))});
 else if(a=="tgN"){const r=news.find(x=>x.id==id);if(r){r.on=!r.on;nPut(r);lg("l_nT",L2(r,"t"))}}
+else if(a=="delQ")cf(b,()=>{regs=regs.filter(x=>x.id!=id);save("evregs",regs);lg("l_regD");drawDash();drawEvs();obs()});
 else if(a=="rmImg"){wimg.splice(+id,1);thumbs()}
 else if(a=="cancel"){ed={a:null,e:null};wimg=[];drawDash()}});
 menu(false);render();route();countVisit();
