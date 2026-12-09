@@ -284,8 +284,11 @@ const ic=(n,s=28)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="no
 const mem={};
 /* Security migration: purge legacy plaintext credentials from browser storage. */
 try{localStorage.removeItem("acc");localStorage.removeItem("acc2")}catch(e){}
-/* Supabase connection configuration: public publishable key only. */
-const SUPABASE_CONFIG=Object.freeze({url:"https://bshsctgdcgqugobvyfbl.supabase.co",anonKey:"sb_publishable_jgE_GCBBAkedxoooBA-q_Q_qbaZnCi-"});
+/* Supabase public client configuration. Never place the service-role key in this file. */
+const SUPABASE_CONFIG=Object.freeze({
+ url:"https://bshsctgdcgqugobvyfbl.supabase.co",
+ anonKey:"sb_publishable_jgE_GCBBAkedxoooBA-q_Q_qbaZnCi-"
+});
 let supabaseClient=null;
 async function initSupabase(){
  if(!SUPABASE_CONFIG.url||!SUPABASE_CONFIG.anonKey)throw new Error("SUPABASE_NOT_CONFIGURED");
@@ -295,20 +298,6 @@ async function initSupabase(){
  supabaseClient=window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  return supabaseClient;
 }
-/* Read-only connectivity check. It does not modify site data or the UI. */
-async function testSupabaseConnection(){
- try{
-  const sb=await initSupabase();
-  const {error}=await sb.from("site_settings").select("setting_key").eq("is_public",true).limit(1);
-  if(error)throw error;
-  console.info("SUPABASE_CONNECTION_OK: API reachable; public site_settings query succeeded.");
-  return true;
- }catch(error){
-  console.error("SUPABASE_CONNECTION_FAILED:",error?.message||error);
-  return false;
- }
-}
-window.addEventListener("load",()=>{testSupabaseConnection()},{once:true});
 const fit=(o,d)=>{if(d===null||d===undefined)return o;if(Array.isArray(d))return Array.isArray(o)?o.filter(x=>x&&typeof x=="object"):d;if(typeof d=="object")return o&&typeof o=="object"&&!Array.isArray(o)?o:d;return typeof o==typeof d?o:d};
 const load=(k,d)=>{try{const v=localStorage.getItem(k);if(v!==null)return fit(JSON.parse(v),d)}catch(e){}return k in mem?fit(mem[k],d):d};
 const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
@@ -395,13 +384,100 @@ $("#ml").innerHTML=L.map(x=>`<button data-go="${x[0]}">${ic(x[2],20)}${esc(t(x[1
 function beams(){let h="";for(let i=0;i<24;i++)h+=`<i class="beam" style="left:${Math.random()*100}%;width:${(1+Math.random()*2.5).toFixed(1)}px;animation-delay:${(Math.random()*.8).toFixed(2)}s;animation-duration:${(.8+Math.random()*.6).toFixed(2)}s"></i>`;$("#bm").innerHTML=h}
 function openLogin(){$("#lu").value="";$("#lp").value="";beams();$("#lm").classList.add("on");setTimeout(()=>$("#lu").focus(),1500)}
 $("#lc").onclick=()=>$("#lm").classList.remove("on");
-function tryLogin(){
- /* Login is intentionally closed until Supabase Auth and server-side roles are provisioned. */
- $("#lp").value="";lg("l_auth_pending");
- toast(lang=="ar"?"تسجيل الدخول متوقف مؤقتاً لحين إعداد مصادقة Supabase والصلاحيات الآمنة.":"Sign-in is paused until Supabase Auth and secure roles are configured.",5000);
+let loginBusy=false;
+const ADMIN_SETUP_CHECK_KEY="dr_admin_setup_checked_v1";
+async function invokeAdminLogin(client,action,username,password){
+ const {data,error}=await client.functions.invoke("admin-login",{body:{action,username,password}});
+ if(error)throw error;
+ if(data&&data.success===false)throw new Error(data.error||"AUTH_FAILED");
+ return data||{};
+}
+async function activateAdminSession(client,data){
+ const sessionData=data.session||data;
+ const access_token=sessionData.access_token||data.access_token;
+ const refresh_token=sessionData.refresh_token||data.refresh_token;
+ if(!access_token||!refresh_token)throw new Error("AUTH_SESSION_MISSING");
+ const {data:setData,error:setError}=await client.auth.setSession({access_token,refresh_token});
+ if(setError)throw setError;
+ const {data:userData,error:userError}=await client.auth.getUser();
+ if(userError||!userData?.user)throw new Error("AUTH_USER_INVALID");
+ const user=userData.user;
+ const {data:profile,error:profileError}=await client
+  .from("admin_profiles")
+  .select("username,full_name,role,is_active")
+  .eq("id",user.id)
+  .maybeSingle();
+ if(profileError)throw profileError;
+ if(!profile||profile.is_active!==true||!["super_admin","admin"].includes(profile.role)){
+  await client.auth.signOut();
+  throw new Error("ADMIN_PROFILE_NOT_ACTIVE");
+ }
+ me={
+  u:profile.username||profile.full_name||"admin",
+  name:profile.full_name||"",
+  role:profile.role==="super_admin"?"super":"admin",
+  id:user.id
+ };
+}
+async function tryLogin(){
+ if(loginBusy)return;
+ const username=$("#lu").value.trim();
+ const password=$("#lp").value;
+ if(!username||!password){
+  toast(lang=="ar"?"يرجى إدخال اسم المستخدم وكلمة المرور.":"Enter your username and password.");
+  return;
+ }
+ loginBusy=true;
+ const go=$("#go");
+ go.disabled=true;
+ const oldLabel=go.textContent;
+ go.textContent=lang=="ar"?"جارٍ التحقق...":"Signing in...";
+ try{
+  const client=await initSupabase();
+
+  /* First-use setup is password-verified by the server. Once completed, later
+     visits skip this attempt and use the normal username login action. */
+  let setupChecked=false;
+  try{setupChecked=localStorage.getItem(ADMIN_SETUP_CHECK_KEY)==="1"}catch(e){}
+  if(!setupChecked){
+   try{
+    const setupData=await invokeAdminLogin(client,"setup",username,password);
+    if(setupData.success!==false){
+     try{localStorage.setItem(ADMIN_SETUP_CHECK_KEY,"1")}catch(e){}
+    }
+   }catch(setupError){
+    const msg=String(setupError?.message||setupError||"").toLowerCase();
+    if(/already|configured|complete|exists/.test(msg)){
+     try{localStorage.setItem(ADMIN_SETUP_CHECK_KEY,"1")}catch(e){}
+    }
+   }
+  }
+
+  const loginData=await invokeAdminLogin(client,"login",username,password);
+  await activateAdminSession(client,loginData);
+  $("#lp").value="";
+  $("#lm").classList.remove("on");
+  lg("l_login");
+  toast(lang=="ar"?"تم تسجيل الدخول بنجاح.":"Signed in successfully.");
+  location.hash="dashboard";
+  route();
+ }catch(error){
+  console.error("Admin sign-in failed:",error);
+  $("#lp").value="";
+  const msg=String(error?.message||"").toLowerCase();
+  let message=lang=="ar"?"تعذر تسجيل الدخول. تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.":"Unable to sign in. Check your username, password, and account status.";
+  if(msg.includes("supabase_not_configured"))message=lang=="ar"?"إعدادات Supabase غير مكتملة داخل الملف.":"Supabase is not configured in this file.";
+  else if(msg.includes("supabase_sdk"))message=lang=="ar"?"تعذر تحميل مكتبة الاتصال. تحقق من اتصال الإنترنت.":"Could not load the Supabase client library.";
+  else if(msg.includes("admin_profile_not_active"))message=lang=="ar"?"الحساب غير مفعل أو لا يملك صلاحية مسؤول.":"This account is inactive or does not have an administrator role.";
+  toast(message,5000);
+ }finally{
+  loginBusy=false;
+  go.disabled=false;
+  go.textContent=oldLabel;
+ }
 }
 $("#go").onclick=tryLogin;$("#lp").onkeydown=$("#lu").onkeydown=e=>{if(e.key=="Enter")tryLogin();if(e.key=="Escape")$("#lm").classList.remove("on")};
-$("#out").onclick=()=>{lg("l_out");me=null;goHome()};
+$("#out").onclick=async()=>{try{const client=await initSupabase();await client.auth.signOut()}catch(e){}lg("l_out");me=null;goHome()};
 function goHome(){if(location.hash=="#dashboard")history.replaceState(null,"",location.pathname+location.search);route()}
 /* Client-side role checks are presentation only; Supabase RLS must enforce real authorization. */
 function route(){let d=location.hash=="#dashboard";if(d&&!me){d=false;history.replaceState(null,"",location.pathname+location.search);openLogin()}
@@ -471,7 +547,7 @@ const tl=$("#tilt");tl.addEventListener("mousemove",e=>{const r=tl.getBoundingCl
 addEventListener("mousemove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
 /* dashboard */
 const TN={r:"tR",a:"tA",e:"tE",y:"tY",k:"tK",q:"tQ",n:"tN",g:"tG",v:"tV",p:"tP",s:"tS",l:"tL",x:"tX",c:"tC"};
-const tabsFor=()=>{const a=["r","a","e","y","q","n","g","k","v","p","s","l"];if(me.role=="super")a.push("x","c");return a};
+const tabsFor=()=>me.role=="super"?["r","a","e","y","q","n","g","k","v","p","s","l","x","c"]:["r","a","e","y","q","n","g"];
 function drawDash(){if(!tabsFor().includes(tab))tab="r";$("#rl").textContent=me.u;
 $("#tabs").innerHTML=tabsFor().map(k=>`<button class="glass${k==tab?" act":""}" data-t="${k}">${esc(t(TN[k]))}</button>`).join("");
 ({r:dR,a:dA,e:dE,y:dY,k:dK,q:dQ,n:dN,g:dG,v:dV,p:dP,s:dS,l:dL,x:dX,c:dC})[tab]()}
@@ -705,6 +781,36 @@ else if(a=="delQ")cf(b,()=>{regs=regs.filter(x=>x.id!=id);save("evregs",regs);lg
 else if(a=="rmImg"){wimg.splice(+id,1);thumbs()}
 else if(a=="cancel"){ed={a:null,e:null};wimg=[];drawDash()}});
 menu(false);render();route();countVisit();
+async function restoreAdminSession(){
+ try{
+  const client=await initSupabase();
+  const {data,error}=await client.auth.getSession();
+  if(error||!data?.session)return;
+  const {data:userData,error:userError}=await client.auth.getUser();
+  if(userError||!userData?.user){await client.auth.signOut();return}
+  const user=userData.user;
+  const {data:profile,error:profileError}=await client
+   .from("admin_profiles")
+   .select("username,full_name,role,is_active")
+   .eq("id",user.id)
+   .maybeSingle();
+  if(profileError||!profile||profile.is_active!==true||!["super_admin","admin"].includes(profile.role)){
+   await client.auth.signOut();
+   return;
+  }
+  me={
+   u:profile.username||profile.full_name||"admin",
+   name:profile.full_name||"",
+   role:profile.role==="super_admin"?"super":"admin",
+   id:user.id
+  };
+  if(location.hash==="#dashboard")route();
+  else{$("#ave").style.display="grid"}
+ }catch(error){
+  console.warn("Supabase session restore skipped:",error);
+ }
+}
+void restoreAdminSession();
 /* animated wavy laser background */
 (function(){const c=$("#bg"),x=c.getContext("2d"),D=Math.min(devicePixelRatio||1,2),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let W,H,tm=0;
 function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener("resize",rs);
