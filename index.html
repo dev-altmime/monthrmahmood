@@ -284,8 +284,8 @@ const ic=(n,s=28)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="no
 const mem={};
 /* Security migration: purge legacy plaintext credentials from browser storage. */
 try{localStorage.removeItem("acc");localStorage.removeItem("acc2")}catch(e){}
-/* New Supabase project values will be supplied in the next stage. */
-const SUPABASE_CONFIG=Object.freeze({url:"",anonKey:""});
+/* Supabase connection configuration: public publishable key only. */
+const SUPABASE_CONFIG=Object.freeze({url:"https://bshsctgdcgqugobvyfbl.supabase.co",anonKey:"sb_publishable_jgE_GCBBAkedxoooBA-q_Q_qbaZnCi-"});
 let supabaseClient=null;
 async function initSupabase(){
  if(!SUPABASE_CONFIG.url||!SUPABASE_CONFIG.anonKey)throw new Error("SUPABASE_NOT_CONFIGURED");
@@ -295,6 +295,20 @@ async function initSupabase(){
  supabaseClient=window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  return supabaseClient;
 }
+/* Read-only connectivity check. It does not modify site data or the UI. */
+async function testSupabaseConnection(){
+ try{
+  const sb=await initSupabase();
+  const {error}=await sb.from("site_settings").select("setting_key").eq("is_public",true).limit(1);
+  if(error)throw error;
+  console.info("SUPABASE_CONNECTION_OK: API reachable; public site_settings query succeeded.");
+  return true;
+ }catch(error){
+  console.error("SUPABASE_CONNECTION_FAILED:",error?.message||error);
+  return false;
+ }
+}
+window.addEventListener("load",()=>{testSupabaseConnection()},{once:true});
 const fit=(o,d)=>{if(d===null||d===undefined)return o;if(Array.isArray(d))return Array.isArray(o)?o.filter(x=>x&&typeof x=="object"):d;if(typeof d=="object")return o&&typeof o=="object"&&!Array.isArray(o)?o:d;return typeof o==typeof d?o:d};
 const load=(k,d)=>{try{const v=localStorage.getItem(k);if(v!==null)return fit(JSON.parse(v),d)}catch(e){}return k in mem?fit(mem[k],d):d};
 const save=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
