@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>د. منذر محمود</title>
-<meta name="claude:search" content="Personal website of Dr. Monthr Mahmood, a capacity building and youth empowerment trainer. Browse articles, events with seat registration, a photo gallery, videos, a daily quote and breaking news, then book a session or get in touch. Dark glass design with red laser lines in Arabic and English, with an admin dashboard.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#050506;--txt:#f6eeee;--mut:#ab9c9f;--glass:rgba(10,10,12,.72);--glass2:rgba(22,22,26,.86);--bd:#17171b;--sh:0 10px 40px rgba(0,0,0,.65);--a1:#ff1f3d;--a2:#ff6b5a;--a3:#c4001d;
@@ -221,6 +220,7 @@ th,td{padding:11px;text-align:start;border-bottom:1px solid var(--bd);font-size:
 #vdp{border-radius:18px;overflow:hidden;margin-top:12px}#vdp iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
 a.btn{text-decoration:none;display:inline-block;text-align:center}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <canvas id="bg"></canvas><div class="vig"></div><div id="glow"></div>
@@ -252,11 +252,10 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 
 <section id="gallery"><h2 class="rv" data-i="galH"></h2><p class="lead rv" data-i="galL"></p><div class="mas" id="gl"></div><div class="gmore" id="gmw"></div></section>
 
-
 <section id="contact"><button class="glass cbar rv" id="ct"><span data-i="ctBar"></span><span id="cv"></span></button>
 <div class="cform" id="cf"><div class="glass">
 <input id="cn" data-ip="fName"><input id="cp" data-ip="fPhone"><input id="ce" type="email" data-ip="fEmail" autocomplete="email"><select id="ck"></select>
-<textarea id="cm" rows="3" data-ip="fMsg"></textarea><button class="btn" id="cs" data-i="fSend"></button></div></div></section>
+<textarea id="cm" rows="3" data-ip="fMsg"></textarea><div class="cf-turnstile" data-sitekey="0x4AAAAAAGmrb3q_6JlNPjj9" data-theme="dark" style="margin-bottom:10px"></div><button class="btn" id="cs" data-i="fSend"></button></div></div></section>
 </main>
 
 <main id="dash" class="wrap" style="padding-bottom:40px">
@@ -282,8 +281,6 @@ const I={quote:'<path d="M3 21c3 0 5-2 5-5V5H2v7h4c0 3-1 5-3 5v4zM14 21c3 0 5-2 
 play:'<polygon points="6 3 20 12 6 21 6 3"/>',link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',gmail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',x:'<path d="M4 4h4l12 16h-4z"/><path d="M4 20l7-7.5M20 4l-6.5 7"/>',youtube:'<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',instagram:'<rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',whatsapp:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9 9.5c.5 2 2.5 4 5 5l1.5-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/>',tiktok:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'};
 const ic=(n,s=28)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 const mem={};
-/* Security migration: purge legacy plaintext credentials from browser storage. */
-try{localStorage.removeItem("acc");localStorage.removeItem("acc2")}catch(e){}
 /* Supabase public client configuration. Never place the service-role key in this file. */
 const SUPABASE_CONFIG=Object.freeze({
  url:"https://bshsctgdcgqugobvyfbl.supabase.co",
@@ -291,9 +288,8 @@ const SUPABASE_CONFIG=Object.freeze({
 });
 let supabaseClient=null;
 async function initSupabase(){
- if(!SUPABASE_CONFIG.url||!SUPABASE_CONFIG.anonKey)throw new Error("SUPABASE_NOT_CONFIGURED");
  if(supabaseClient)return supabaseClient;
- if(!window.supabase?.createClient)await new Promise((resolve,reject)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";sc.onload=resolve;sc.onerror=()=>reject(new Error("SUPABASE_SDK_LOAD_FAILED"));document.head.appendChild(sc)});
+ if(!window.supabase?.createClient)await new Promise((resolve,reject)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";sc.onload=resolve;sc.onerror=()=>reject(new Error("SUPABASE_SDK_LOAD_FAILED"));document.head.appendChild(sc)});
  if(!window.supabase?.createClient)throw new Error("SUPABASE_SDK_UNAVAILABLE");
  supabaseClient=window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  return supabaseClient;
@@ -321,7 +317,7 @@ D("ctBar","اضغط لحجز جلسة أو تواصل","Click to book a session 
 D("k1","جلسة تدريب فردية","One-to-one training session");D("k2","برنامج لمؤسسة","Organization program");D("k3","استشارة","Consultation");D("k4","تواصل عام","General inquiry");
 D("fFill","أكمل الاسم ورقم الهاتف","Please enter your name and phone");D("fOk","وصل طلبك، شكرًا لك","Request received, thank you");D("rights","جميع الحقوق محفوظة","All rights reserved");
 D("ek1","محاضرة","Lecture");D("ek2","ورشة","Workshop");D("ek3","مؤتمر","Conference");D("ek4","مشاركة إعلامية","Media appearance");D("ini","د.م","Dr.M");
-D("lgT","تسجيل الدخول","Sign in");D("lgS","أدخل بيانات الدخول للمتابعة.","Enter your credentials to continue.");D("uName","اسم المستخدم","Username");D("uPass","كلمة المرور","Password");D("lgGo","دخول","Sign in");D("cancel","إلغاء","Cancel");D("close","إغلاق","Close");D("bad","بيانات الدخول غير صحيحة","Incorrect credentials");
+D("lgT","تسجيل الدخول","Sign in");D("lgS","أدخل بيانات الدخول للمتابعة.","Enter your credentials to continue.");D("uName","اسم المستخدم","Username");D("uPass","كلمة المرور","Password");D("lgGo","دخول","Sign in");D("cancel","إلغاء","Cancel");D("close","إغلاق","Close");
 D("dash","لوحة التحكم","Dashboard");D("out","خروج","Sign out");
 D("tR","الطلبات","Requests");D("tA","المقالات","Articles");D("tE","الفعاليات","Events");D("tP","الملف الشخصي","Profile");D("tS","التواصل الاجتماعي","Social");D("tL","السجل","Log");D("tX","النصوص","Texts");D("tC","الحسابات والأقسام","Accounts & Sections");
 D("nReq","طلب","requests");D("hType","النوع / الرسالة","Type / Message");D("hDate","التاريخ","Date");D("hStat","الحالة","Status");D("stNew","جديد","New");D("stDone","تمت المتابعة","Handled");D("del","حذف","Delete");D("edit","تعديل","Edit");D("sure","تأكيد؟","Confirm?");D("noReq","لا توجد طلبات بعد","No requests yet");
@@ -333,33 +329,32 @@ D("bioAr","النبذة (عربي)","Bio (Arabic)");D("bioEn","النبذة (إ�
 D("socH","أزرار مواقع التواصل","Social buttons");D("socD","فعّل الزر وأضف الرابط ليظهر أسفل يسار الصفحة. واتساب: رقم مع رمز الدولة أو رابط. البريد الإلكتروني: العنوان فقط.","Enable the button and add the link to show it at the bottom-left of the page. WhatsApp: number with country code, or a link. Email: the address only.");D("url","الرابط أو البريد","Link or email");D("p_gmail","البريد الإلكتروني","Email");D("fEmail","البريد الإلكتروني (اختياري)","Email (optional)");D("hEmail","البريد","Email");D("badE","البريد الإلكتروني غير صالح","Invalid email address");
 D("p_x","منصة X","X");D("p_youtube","يوتيوب","YouTube");D("p_instagram","انستكرام","Instagram");D("p_facebook","فيسبوك","Facebook");D("p_whatsapp","واتساب","WhatsApp");D("p_tiktok","تيك توك","TikTok");
 D("logH","سجل النظام","System log");D("hTime","الوقت","Time");D("hUser","المستخدم","User");D("hAct","الإجراء","Action");D("hDet","التفاصيل","Details");D("noLog","السجل فارغ","Log is empty");D("clr","مسح السجل","Clear log");D("visitor","زائر","Visitor");
-D("l_login","تسجيل دخول","Signed in");D("l_fail","محاولة دخول فاشلة","Failed sign-in");D("l_out","تسجيل خروج","Signed out");D("l_artA","إضافة مقال","Article added");D("l_artE","تعديل مقال","Article edited");D("l_artD","حذف مقال","Article deleted");
+D("l_login","تسجيل دخول","Signed in");D("l_out","تسجيل خروج","Signed out");D("l_artA","إضافة مقال","Article added");D("l_artE","تعديل مقال","Article edited");D("l_artD","حذف مقال","Article deleted");
 D("l_evA","إضافة فعالية","Event added");D("l_evE","تعديل فعالية","Event edited");D("l_evD","حذف فعالية","Event deleted");D("l_bio","تعديل الملف الشخصي","Profile updated");D("l_pho","تغيير الصورة الشخصية","Profile photo changed");D("l_soc","تعديل أزرار التواصل","Social buttons updated");
-D("l_req","طلب جديد","New request");D("l_reqS","تحديث حالة طلب","Request status changed");D("l_reqD","حذف طلب","Request deleted");D("l_txt","تعديل نصوص النظام","System texts updated");D("l_rst","إعادة ضبط النصوص","Texts reset");D("l_acc","تعديل الحسابات","Accounts updated");D("l_sec","تعديل ظهور الأقسام","Section visibility updated");D("l_clr","مسح السجل","Log cleared");
+D("l_req","طلب جديد","New request");D("l_reqS","تحديث حالة طلب","Request status changed");D("l_reqD","حذف طلب","Request deleted");D("l_txt","تعديل نصوص النظام","System texts updated");D("l_rst","إعادة ضبط النصوص","Texts reset");D("l_sec","تعديل ظهور الأقسام","Section visibility updated");D("l_clr","مسح السجل","Log cleared");
 D("txH","تحرير نصوص النظام","Edit system texts");D("txD","عدّل أي نص في الواجهة بالعربية والإنجليزية. افصل الكلمات المتحركة بـ |","Edit any interface text in Arabic and English. Separate rotating words with |");D("txSave","حفظ النصوص","Save texts");D("txRst","إعادة الضبط","Reset to default");
-D("accH","كلمات المرور","Passwords");D("accA","كلمة مرور حساب الدكتور — اتركها فارغة بلا تغيير","Doctor account password — leave blank to keep");D("accS","كلمة مرور superadmin — اتركها فارغة بلا تغيير","superadmin password — leave blank to keep");
+
 D("secH","ظهور الأقسام في الصفحة","Section visibility on the page");D("sc_stats","مربعات القيم","Value boxes");
 D("p_linkedin","لينكدإن","LinkedIn");D("galH","معرض الصور","Photo Gallery");D("galL","لحظات من التدريب والفعاليات والمشاركات.","Moments from trainings, events and appearances.");D("galMore","عرض المزيد","Show more");D("galLess","عرض أقل","Show less");D("tN","الأخبار العاجلة","Breaking news");D("nBreak","عاجل","BREAKING");D("nTitle","الإشعارات والأخبار العاجلة","Notifications & breaking news");D("nEnable","تفعيل الإشعارات","Enable notifications");
 D("nNote","فعّلها لتصلك الأخبار العاجلة فور نشرها أثناء فتح الموقع.","Enable to receive breaking news as soon as it is published while the site is open.");D("nOn","تم التفعيل: ستصلك الأخبار العاجلة كإشعارات.","Enabled: you will receive breaking news as notifications.");D("nOnApp","تم التفعيل داخل الموقع (المتصفح لم يسمح بإشعارات النظام).","Enabled inside the site (the browser did not allow system notifications).");D("nOff","تم إيقاف الإشعارات","Notifications turned off");D("nNone","لا توجد أخبار عاجلة حاليًا","No breaking news right now");D("mNotif","الإشعارات","Notifications");
 D("addN","إضافة خبر عاجل","Add breaking news");D("editN","تعديل خبر عاجل","Edit breaking news");D("nTa","نص الخبر (عربي)","News text (Arabic)");D("nTe","نص الخبر (إنجليزي)","News text (English)");D("nLink","رابط (اختياري)","Link (optional)");D("nActive","عرض الخبر في الشريط","Show in the ticker");D("nPush","إرسال إشعار للمشتركين","Notify subscribers");D("nOnL","يعمل","Live");D("nOffL","متوقف","Paused");D("nPause","إيقاف","Pause");D("nResume","تشغيل","Resume");D("nNeed","اكتب نص الخبر","Enter the news text");
-D("nShared","النشر مشترك: يصل الخبر لكل من يفتح الصفحة بحساب Claude.","Shared publishing: reaches everyone who opens the page with a Claude account.");D("nLocalN","الأخبار محفوظة في هذا المتصفح فقط حاليًا.","News is saved in this browser only for now.");D("nNoPerm","حُفظ محليًا فقط؛ لا تملك صلاحية النشر المشترك.","Saved locally only; no permission for shared publishing.");
+D("nLocalN","الأخبار محفوظة في هذا المتصفح فقط حاليًا.","News is saved in this browser only for now.");
 D("l_nA","إضافة خبر عاجل","Breaking news added");D("l_nE","تعديل خبر عاجل","Breaking news edited");D("l_nD","حذف خبر عاجل","Breaking news deleted");D("l_nT","تغيير حالة خبر عاجل","Breaking news toggled");
 D("nExp","ينتهي الخبر في (اختياري)","News expires at (optional)");D("nExpD","اتركه فارغًا ليبقى الخبر حتى تُوقفه يدويًا.","Leave empty to keep the news until you pause it manually.");D("nExpired","منتهٍ","Expired");D("nEnds","ينتهي","Ends");D("nPast","الوقت المحدد مضى، اختر وقتًا قادمًا","The chosen time has passed, pick a future time");
 D("regBtn","سجّل مقعدك","Register");D("regFull","اكتمل العدد","Full");D("regLeft","المقاعد المتبقية","Seats left");D("regTitle","التسجيل في","Register for");D("regOk","تم تسجيلك بنجاح","You are registered");D("regNote","سيتواصل معك فريق الدكتور لتأكيد المقعد.","The doctor's team will contact you to confirm your seat.");D("regDup","هذا الرقم مسجّل مسبقًا في هذه الفعالية","This phone is already registered for this event");D("regWa","أرسل التأكيد عبر واتساب","Send confirmation via WhatsApp");D("regWaMsg","طلب تسجيل في فعالية","Event registration request");
 D("regOnL","تفعيل التسجيل في الفعالية","Enable registration for this event");D("regSeats","عدد المقاعد (0 = بلا حد)","Seats (0 = unlimited)");D("tQ","التسجيلات","Registrations");D("regAll","كل الفعاليات","All events");D("hEvent","الفعالية","Event");D("noReg","لا توجد تسجيلات بعد","No registrations yet");D("regCount","مسجّل","registered");D("l_regA","تسجيل في فعالية","Event registration");D("l_regD","حذف تسجيل","Registration deleted");
 
-
 D("shareT","شارك المقال","Share this article");D("copied","تم نسخ الرابط","Link copied");D("copyL","نسخ الرابط","Copy link");D("pTg","تيليجرام","Telegram");D("siteU","رابط الموقع (يُستخدم في المشاركة)","Site link (used for sharing)");
-D("qodH","عبارة اليوم","Quote of the Day");D("tK","عبارات اليوم","Daily quotes");D("qAdd","إضافة عبارة اليوم","Add a daily quote");D("qAr","العبارة (عربي)","Quote (Arabic)");D("qEn","العبارة (إنجليزي)","Quote (English)");D("qNote","عباراتك تدخل في التناوب اليومي مع العبارات الجاهزة.","Your quotes join the daily rotation with the built-in ones.");D("l_qA","إضافة عبارة اليوم","Daily quote added");D("l_qD","حذف عبارة اليوم","Daily quote deleted");D("qsH","إعدادات عبارة اليوم","Quote of the Day settings");D("qsShow","إظهار صندوق عبارة اليوم في الصفحة","Show the quote box on the page");D("qsIv","مدة بقاء كل عبارة","How long each quote stays");D("qiH1","ساعة واحدة","1 hour");D("qiH6","6 ساعات","6 hours");D("qiH12","12 ساعة","12 hours");D("qiD1","يوم واحد (الافتراضي)","1 day (default)");D("qiD7","أسبوع","1 week");D("qiR","عشوائية عند كل زيارة","Random on each visit");D("qsHr","وقت تبديل العبارة","Switch time");D("qsSrc","مصدر العبارات","Quote source");D("qsrAll","الجاهزة + عباراتي","Built-in + mine");D("qsrMine","عباراتي فقط","Mine only");D("qsrBuilt","الجاهزة فقط","Built-in only");D("qsPin","تثبيت عبارة معيّنة","Pin a specific quote");D("qsAuto","تلقائي (بدون تثبيت)","Automatic (no pin)");D("qsPinTo","ينتهي التثبيت في (اختياري)","Pin ends at (optional)");D("qsFrom","يبدأ ظهور الصندوق في (اختياري)","Box appears from (optional)");D("qsTo","يختفي الصندوق في (اختياري)","Box disappears at (optional)");D("qsHh","إظهار عنوان الصندوق","Show the box heading");D("qsQi","إظهار أيقونة الاقتباس","Show the quote icon");D("qsAn","حركة ظهور الكلمات","Word-by-word animation");D("qsFs","حجم الخط","Font size");D("qfS","صغير","Small");D("qfM","متوسط","Medium");D("qfL","كبير","Large");D("qsAuto2","تُحفظ التغييرات تلقائيًا عند تعديل أي خيار.","Changes are saved automatically when you change an option.");D("qCur","العبارة الحالية","Current quote");D("qsNext","التغيير القادم:","Next change:");D("qsRnd","تتغير عند كل زيارة","changes on each visit");D("qsPinned","مثبّتة","pinned");D("qsHidNow","الصندوق مخفي الآن","box is hidden now");D("qsEmpty","لا توجد عبارات متاحة حاليًا، لذلك الصندوق مخفي.","No quotes are available right now, so the box is hidden.");D("badR","وقت الاختفاء يجب أن يكون بعد وقت الظهور","The end time must be after the start time");D("qAu","القائل / المصدر (اختياري)","Author / source (optional)");D("qEdT","تعديل عبارة","Edit quote");D("qOff","مخفية","Hidden");D("qSch","مجدولة","Scheduled");D("qEnd","منتهية","Ended");D("qBuilt","جاهزة","Built-in");D("qMine","عباراتي","Mine");D("qEdited","معدّلة","Edited");D("qHide","إخفاء","Hide");D("qShowB","إظهار","Show");D("qPinB","تثبيت","Pin");D("qUnpin","إلغاء التثبيت","Unpin");D("qRst","استعادة الأصل","Restore original");D("qFromL","تظهر من (اختياري)","Shows from (optional)");D("qToL","تنتهي في (اختياري)","Ends at (optional)");D("qAll","كل العبارات","All quotes");D("l_qE","تعديل عبارة اليوم","Daily quote edited");D("l_qS","تعديل إعدادات عبارة اليوم","Daily quote settings changed");D("l_qT","تغيير حالة عبارة اليوم","Daily quote status changed");
+D("qodH","عبارة اليوم","Quote of the Day");D("tK","عبارات اليوم","Daily quotes");D("qAdd","إضافة عبارة اليوم","Add a daily quote");D("qAr","العبارة (عربي)","Quote (Arabic)");D("qEn","العبارة (إنجليزي)","Quote (English)");D("qNote","عباراتك تدخل في التناوب اليومي مع العبارات الجاهزة.","Your quotes join the daily rotation with the built-in ones.");D("l_qA","إضافة عبارة اليوم","Daily quote added");D("l_qD","حذف عبارة اليوم","Daily quote deleted");D("qsH","إعدادات عبارة اليوم","Quote of the Day settings");D("qsShow","إظهار صندوق عبارة اليوم في الصفحة","Show the quote box on the page");D("qsIv","مدة بقاء كل عبارة","How long each quote stays");D("qiH1","ساعة واحدة","1 hour");D("qiH6","6 ساعات","6 hours");D("qiH12","12 ساعة","12 hours");D("qiD1","يوم واحد (الافتراضي)","1 day (default)");D("qiD7","أسبوع","1 week");D("qiR","عشوائية عند كل زيارة","Random on each visit");D("qsHr","وقت تبديل العبارة","Switch time");D("qsSrc","مصدر العبارات","Quote source");D("qsrAll","الجاهزة + عباراتي","Built-in + mine");D("qsrMine","عباراتي فقط","Mine only");D("qsrBuilt","الجاهزة فقط","Built-in only");D("qsPin","تثبيت عبارة معيّنة","Pin a specific quote");D("qsAuto","تلقائي (بدون تثبيت)","Automatic (no pin)");D("qsPinTo","ينتهي التثبيت في (اختياري)","Pin ends at (optional)");D("qsFrom","يبدأ ظهور الصندوق في (اختياري)","Box appears from (optional)");D("qsTo","يختفي الصندوق في (اختياري)","Box disappears at (optional)");D("qsHh","إظهار عنوان الصندوق","Show the box heading");D("qsQi","إظهار أيقونة الاقتباس","Show the quote icon");D("qsAn","حركة ظهور الكلمات","Word-by-word animation");D("qsFs","حجم الخط","Font size");D("qfS","صغير","Small");D("qfM","متوسط","Medium");D("qfL","كبير","Large");D("qsAuto2","تُحفظ التغييرات تلقائيًا عند تعديل أي خيار.","Changes are saved automatically when you change an option.");D("qCur","العبارة الحالية","Current quote");D("qsNext","التغيير القادم:","Next change:");D("qsRnd","تتغير عند كل زيارة","changes on each visit");D("qsPinned","مثبّتة","pinned");D("qsHidNow","الصندوق مخفي الآن","box is hidden now");D("qsEmpty","لا توجد عبارات متاحة حاليًا، لذلك الصندوق مخفي.","No quotes are available right now, so the box is hidden.");D("badR","وقت الاختفاء يجب أن يكون بعد وقت الظهور","The end time must be after the start time");D("qAu","القائل / المصدر (اختياري)","Author / source (optional)");D("qEdT","تعديل عبارة","Edit quote");D("qOff","مخفية","Hidden");D("qSch","مجدولة","Scheduled");D("qEnd","منتهية","Ended");D("qEdited","معدّلة","Edited");D("qHide","إخفاء","Hide");D("qShowB","إظهار","Show");D("qPinB","تثبيت","Pin");D("qUnpin","إلغاء التثبيت","Unpin");D("qRst","استعادة الأصل","Restore original");D("qFromL","تظهر من (اختياري)","Shows from (optional)");D("qToL","تنتهي في (اختياري)","Ends at (optional)");D("qAll","كل العبارات","All quotes");D("l_qE","تعديل عبارة اليوم","Daily quote edited");D("l_qS","تعديل إعدادات عبارة اليوم","Daily quote settings changed");D("l_qT","تغيير حالة عبارة اليوم","Daily quote status changed");
 D("vidH","الفيديو والمحاضرات","Videos & Lectures");D("vidL","محاضرات ولقاءات مرئية للدكتور.","Lectures and video talks by the doctor.");D("vidE","ستُضاف الفيديوهات قريبًا","Videos coming soon");D("mVid","الفيديو","Videos");D("vidPlay","تشغيل هنا","Play here");D("vidYt","فتح في يوتيوب","Open on YouTube");D("tY","الفيديو والمحاضرات","Videos");D("addV","إضافة فيديو","Add video");D("editV","تعديل فيديو","Edit video");D("vidUrl","رابط يوتيوب","YouTube link");D("vidBad","رابط يوتيوب غير صالح","Invalid YouTube link");D("l_vidA","إضافة فيديو","Video added");D("l_vidE","تعديل فيديو","Video edited");D("l_vidD","حذف فيديو","Video deleted");
 D("pubL","موعد النشر (اختياري)","Publish at (optional)");D("pubD","اتركه فارغًا للنشر فورًا، أو حدّد وقتًا ليظهر تلقائيًا.","Leave empty to publish now, or pick a time for it to appear automatically.");D("schedP","مجدول","Scheduled");
 D("galE","ستُضاف الصور قريبًا","Photos coming soon");D("mGal","المعرض","Gallery");D("tG","المعرض","Gallery");D("galUp","رفع صور للمعرض (يمكن اختيار عدة صور)","Upload gallery photos (multiple allowed)");D("capAr","التعليق (عربي)","Caption (Arabic)");D("capEn","التعليق (إنجليزي)","Caption (English)");D("l_galA","إضافة صور للمعرض","Gallery photos added");D("l_galE","تعديل تعليقات المعرض","Gallery captions edited");D("l_galD","حذف صورة من المعرض","Gallery photo deleted");
-D("accU","اسم مستخدم حساب الدكتور","Doctor account username");D("accOn","تفعيل حساب الدكتور","Doctor account enabled");D("badU","اسم مستخدم غير صالح (بدون مسافات وليس superadmin)","Invalid username (no spaces, not superadmin)");
+
 D("tV","الزوار","Visitors");D("vTot","إجمالي الزيارات","Total visits");D("vUni","زوار فريدون","Unique visitors");D("vTod","زيارات اليوم","Today");D("v14","آخر 14 يومًا","Last 14 days");
-D("vShared","سيصبح العدّاد مشتركاً بعد ربط قاعدة بيانات Supabase.","The counter will be shared after the Supabase database is connected.");D("vLocal","العدّاد هنا محلي في هذا المتصفح فقط.","The counter here is local to this browser only.");
+D("vLocal","العدّاد هنا محلي في هذا المتصفح فقط.","The counter here is local to this browser only.");
 const PL=["x","youtube","instagram","facebook","linkedin","gmail","whatsapp","tiktok"];
 const EK=["name","role","tag","h1a","rot","h1b","sub","btnAbout","btnContact","mAbout","mArt","mEv","mCon","s1t","s1d","s2t","s2d","s3t","s3d","s4t","s4d","aboutH","aboutL","galH","galL","galE","mGal","qodH","vidH","vidL","vidE","regBtn","c1","c2","c3","c4","artH","artL","artE","artE2","read","evH","evL","evE","ctBar","k1","k2","k3","k4","ek1","ek2","ek3","ek4","rights"];
-let lang=load("lang","ar"),ov=load("ov",{ar:{},en:{}}),arts=load("arts",[]),evs=load("evs",[]),reqs=load("reqs",[]),bio=load("bio",{ar:"",en:""}),photo=load("photo",""),photoF=load("photoF",""),logs=load("logs",[]),
+let lang=load("lang","ar"),ov=load("ov",{ar:{},en:{}}),arts=load("arts",[]),evs=load("evs",[]),reqs=[],bio=load("bio",{ar:"",en:""}),photo=load("photo",""),photoF=load("photoF",""),logs=load("logs",[]),
 soc=load("soc",{}),sec=load("sec",{stats:1,about:1,art:1,ev:1,con:1}),gal=load("gal",[]),gv=[],vids=load("vids",[]),cq=load("cq",[]),regs=load("evregs",[]),siteUrl=load("site",""),news=load("news",[]),sub=load("nsub",{on:false,sys:false}),nread=load("nread",0),nlast=load("nlast",null)||(()=>{const v=Date.now();save("nlast",v);return v})(),bnClosed=false,me=null,dashOn=false,tab="r",ed={a:null,e:null},wimg=[];
 PL.forEach(p=>{if(!soc[p]||typeof soc[p]!="object")soc[p]={on:false,url:""}});
 let qs=Object.assign({iv:"d1",hr:0,src:"all",pin:"",pinTo:0,from:0,to:0,hh:1,an:1,qi:1,fs:"m",hid:[],ov:{}},load("qs",{}));if(!Array.isArray(qs.hid))qs.hid=[];if(!qs.ov||typeof qs.ov!="object")qs.ov={};
@@ -385,7 +380,6 @@ function beams(){let h="";for(let i=0;i<24;i++)h+=`<i class="beam" style="left:$
 function openLogin(){$("#lu").value="";$("#lp").value="";beams();$("#lm").classList.add("on");setTimeout(()=>$("#lu").focus(),1500)}
 $("#lc").onclick=()=>$("#lm").classList.remove("on");
 let loginBusy=false;
-const ADMIN_SETUP_CHECK_KEY="dr_admin_setup_checked_v1";
 async function invokeAdminLogin(client,action,username,password){
  const {data,error}=await client.functions.invoke("admin-login",{body:{action,username,password}});
  if(error)throw error;
@@ -399,25 +393,19 @@ async function activateAdminSession(client,data){
  if(!access_token||!refresh_token)throw new Error("AUTH_SESSION_MISSING");
  const {data:setData,error:setError}=await client.auth.setSession({access_token,refresh_token});
  if(setError)throw setError;
+ await loadAdminProfile(client);
+}
+/* Single source of truth for "is the current session an active admin". */
+async function loadAdminProfile(client){
  const {data:userData,error:userError}=await client.auth.getUser();
- if(userError||!userData?.user)throw new Error("AUTH_USER_INVALID");
- const user=userData.user;
- const {data:profile,error:profileError}=await client
-  .from("admin_profiles")
-  .select("username,full_name,role,is_active")
-  .eq("id",user.id)
-  .maybeSingle();
+ if(userError||!userData?.user){await client.auth.signOut();throw new Error("AUTH_USER_INVALID")}
+ const {data:profile,error:profileError}=await client.from("admin_profiles").select("username,full_name,role,is_active").eq("id",userData.user.id).maybeSingle();
  if(profileError)throw profileError;
  if(!profile||profile.is_active!==true||!["super_admin","admin"].includes(profile.role)){
   await client.auth.signOut();
   throw new Error("ADMIN_PROFILE_NOT_ACTIVE");
  }
- me={
-  u:profile.username||profile.full_name||"admin",
-  name:profile.full_name||"",
-  role:profile.role==="super_admin"?"super":"admin",
-  id:user.id
- };
+ me={u:profile.username||profile.full_name||"admin",name:profile.full_name||"",role:profile.role==="super_admin"?"super":"admin",id:userData.user.id};
 }
 async function tryLogin(){
  if(loginBusy)return;
@@ -435,24 +423,6 @@ async function tryLogin(){
  try{
   const client=await initSupabase();
 
-  /* First-use setup is password-verified by the server. Once completed, later
-     visits skip this attempt and use the normal username login action. */
-  let setupChecked=false;
-  try{setupChecked=localStorage.getItem(ADMIN_SETUP_CHECK_KEY)==="1"}catch(e){}
-  if(!setupChecked){
-   try{
-    const setupData=await invokeAdminLogin(client,"setup",username,password);
-    if(setupData.success!==false){
-     try{localStorage.setItem(ADMIN_SETUP_CHECK_KEY,"1")}catch(e){}
-    }
-   }catch(setupError){
-    const msg=String(setupError?.message||setupError||"").toLowerCase();
-    if(/already|configured|complete|exists/.test(msg)){
-     try{localStorage.setItem(ADMIN_SETUP_CHECK_KEY,"1")}catch(e){}
-    }
-   }
-  }
-
   const loginData=await invokeAdminLogin(client,"login",username,password);
   await activateAdminSession(client,loginData);
   $("#lp").value="";
@@ -466,8 +436,7 @@ async function tryLogin(){
   $("#lp").value="";
   const msg=String(error?.message||"").toLowerCase();
   let message=lang=="ar"?"تعذر تسجيل الدخول. تحقق من اسم المستخدم وكلمة المرور أو حالة الحساب.":"Unable to sign in. Check your username, password, and account status.";
-  if(msg.includes("supabase_not_configured"))message=lang=="ar"?"إعدادات Supabase غير مكتملة داخل الملف.":"Supabase is not configured in this file.";
-  else if(msg.includes("supabase_sdk"))message=lang=="ar"?"تعذر تحميل مكتبة الاتصال. تحقق من اتصال الإنترنت.":"Could not load the Supabase client library.";
+  if(msg.includes("supabase_sdk"))message=lang=="ar"?"تعذر تحميل مكتبة الاتصال. تحقق من اتصال الإنترنت.":"Could not load the Supabase client library.";
   else if(msg.includes("admin_profile_not_active"))message=lang=="ar"?"الحساب غير مفعل أو لا يملك صلاحية مسؤول.":"This account is inactive or does not have an administrator role.";
   toast(message,5000);
  }finally{
@@ -541,8 +510,17 @@ const g=e.target.closest("[data-go]");if(g){menu(false);const id=g.dataset.go,ju
 if(dashOn||location.hash){history.replaceState(null,"",location.pathname+location.search);route();setTimeout(jump,120)}else setTimeout(jump,60)}});
 $("#ac").onclick=()=>$("#am").classList.remove("on");$("#am").onclick=e=>{if(e.target.id=="am")$("#am").classList.remove("on")};
 $("#ct").onclick=()=>{$("#ct").classList.toggle("open");$("#cf").classList.toggle("open")};
-$("#cs").onclick=()=>{const n=$("#cn").value.trim(),p=$("#cp").value.trim(),em=$("#ce").value.trim();if(!n||!p){toast(t("fFill"));return}if(em&&!EM.test(em)){toast(t("badE"));return}
-reqs.push({id:Date.now(),n,p,e:em,k:$("#ck").value,m:$("#cm").value,ok:false,at:new Date().toISOString()});save("reqs",reqs);lg("l_req",n);["#cn","#cp","#ce","#cm"].forEach(x=>$(x).value="");toast(t("fOk"))};
+const REQ_TYPE={k1:"other",k2:"cooperation",k3:"consultation",k4:"general"};
+$("#cs").onclick=async()=>{const n=$("#cn").value.trim(),p=$("#cp").value.trim(),em=$("#ce").value.trim(),m=$("#cm").value.trim(),k=$("#ck").value,say=(a,e)=>toast(lang=="ar"?a:e,4000);
+if(n.length<2||!p){toast(t("fFill"));return}if(em&&!EM.test(em)){toast(t("badE"));return}
+if(m.length<5){say("اكتب رسالتك (5 أحرف على الأقل).","Write your message (at least 5 characters).");return}
+const token=window.turnstile?.getResponse();if(!token){say("أكمل التحقق الأمني ثم أعد الإرسال.","Complete the security check, then send again.");return}
+const b=$("#cs");b.disabled=true;
+try{const client=await initSupabase();const {data,error}=await client.functions.invoke("submit-visitor-request",{body:{token,full_name:n,phone:p,email:em,message:m,subject:T.ar[k],request_type:REQ_TYPE[k]}});
+if(error||!data?.success)throw error||new Error("SAVE_FAILED");
+["#cn","#cp","#ce","#cm"].forEach(x=>$(x).value="");toast(t("fOk"))}
+catch(e){console.error(e);say("تعذر إرسال الطلب، حاول مرة أخرى.","Could not send your request. Please try again.")}
+finally{b.disabled=false;window.turnstile?.reset()}};
 const tl=$("#tilt");tl.addEventListener("mousemove",e=>{const r=tl.getBoundingClientRect();tl.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");tl.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*14+"deg")});tl.addEventListener("mouseleave",()=>{tl.style.setProperty("--rx","0deg");tl.style.setProperty("--ry","0deg")});
 addEventListener("mousemove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
 /* dashboard */
@@ -560,7 +538,10 @@ const thumbs=()=>$("#th").innerHTML=wimg.map((s,i)=>`<div class="tb"><img src="$
 function imgUI(){return`<label class="fl">${esc(t("imgs"))}</label><input type="file" id="fi" accept="image/*" multiple><div class="thumbs" id="th"></div>`}
 function bindImg(){thumbs();$("#fi").onchange=e=>{[...e.target.files].forEach(f=>{if(wimg.length>=4)return;cmp(f,900,false,s=>{if(wimg.length<4){wimg.push(s);thumbs()}})});e.target.value=""}}
 /* requests */
-function dR(){const rows=reqs.slice().reverse().map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.p)}</td><td>${r.e&&EM.test(r.e)?`<a href="mailto:${esc(r.e)}" style="color:#ff6b7d">${esc(r.e)}</a>`:"—"}</td><td>${esc(t(r.k))}${r.m?`<br><small>${esc(r.m)}</small>`:""}</td><td>${new Date(r.at).toLocaleDateString(loc())}</td><td><span class="pill ${r.ok?"ok":"no"}" data-a="ok" data-id="${r.id}">${esc(t(r.ok?"stDone":"stNew"))}</span></td><td><span class="pill" data-a="delR" data-id="${r.id}">${esc(t("del"))}</span></td></tr>`).join("");
+async function dR(){rReq();try{const client=await initSupabase();const {data,error}=await client.from("visitor_requests").select("*").order("created_at",{ascending:false}).limit(500);if(error)throw error;
+reqs=data.map(r=>({id:r.id,n:r.full_name,p:r.phone,e:r.email,k:r.subject||r.request_type,m:r.message,at:r.created_at,ok:r.status==="completed"}));if(dashOn&&tab=="r")rReq()}catch(e){console.error(e);toast(lang=="ar"?"تعذر تحميل الطلبات.":"Could not load requests.")}}
+async function writeReq(change){try{const client=await initSupabase();const {data,error}=await change(client.from("visitor_requests")).select("id");if(error||!data.length)throw error||new Error("NO_ROW");return true}catch(e){console.error(e);toast(lang=="ar"?"لم يتم الحفظ.":"Not saved.");return false}}
+function rReq(){const rows=reqs.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.p)}</td><td>${r.e&&EM.test(r.e)?`<a href="mailto:${esc(r.e)}" style="color:#ff6b7d">${esc(r.e)}</a>`:"—"}</td><td>${esc(t(r.k))}${r.m?`<br><small>${esc(r.m)}</small>`:""}</td><td>${new Date(r.at).toLocaleDateString(loc())}</td><td><span class="pill ${r.ok?"ok":"no"}" data-a="ok" data-id="${r.id}">${esc(t(r.ok?"stDone":"stNew"))}</span></td><td><span class="pill" data-a="delR" data-id="${r.id}">${esc(t("del"))}</span></td></tr>`).join("");
 $("#dc").innerHTML=`<div style="margin-bottom:10px"><b>${reqs.length} ${esc(t("nReq"))}</b></div><div class="tw"><table><tr><th>${esc(t("fName"))}</th><th>${esc(t("fPhone"))}</th><th>${esc(t("hEmail"))}</th><th>${esc(t("hType"))}</th><th>${esc(t("hDate"))}</th><th>${esc(t("hStat"))}</th><th></th></tr>${rows||`<tr><td colspan="7" style="color:var(--mut)">${esc(t("noReq"))}</td></tr>`}</table></div>`;
 }
 /* articles */
@@ -594,10 +575,25 @@ if(me.role=="super")$("#lcl").onclick=()=>{logs=[];save("logs",logs);lg("l_clr")
 function dX(){if(me.role!="super")return;$("#dc").innerHTML=`<h3>${esc(t("txH"))}</h3><p style="color:var(--mut);margin:4px 0 14px">${esc(t("txD"))}</p>${EK.map(k=>`<div class="trow"><small>${k}</small><input data-k="${k}" data-l="ar" value="${esc((ov.ar&&ov.ar[k])||T.ar[k])}"><input data-k="${k}" data-l="en" value="${esc((ov.en&&ov.en[k])||T.en[k])}" dir="ltr"></div>`).join("")}<div class="row" style="margin-top:14px"><button class="btn" id="xs">${esc(t("txSave"))}</button><button class="btn g" id="xr">${esc(t("txRst"))}</button></div>`;
 $("#xs").onclick=()=>{const n={ar:{},en:{}};$$("#dc [data-k]").forEach(i=>{if(i.value!==T[i.dataset.l][i.dataset.k])n[i.dataset.l][i.dataset.k]=i.value});ov=n;save("ov",ov);lg("l_txt");toast(t("saved"));render()};
 $("#xr").onclick=()=>{ov={ar:{},en:{}};save("ov",ov);lg("l_rst");render()}}
-/* Site section visibility; authentication and account management move to Supabase Auth. */
+/* Site section visibility */
 function dC(){if(me.role!="super")return;const S=[["stats","sc_stats"],["qod","qodH"],["about","mAbout"],["art","mArt"],["ev","mEv"],["vid","mVid"],["gal","mGal"],["con","mCon"]];
- $("#dc").innerHTML=`<h3 style="margin-bottom:10px">${esc(t("accH"))}</h3><p style="color:var(--mut);line-height:1.8;margin:4px 0 16px">${lang=="ar"?"إدارة الحسابات وكلمات المرور ستُنقل إلى Supabase Auth. لن تُخزّن كلمات المرور أو أدوار المستخدمين داخل المتصفح.":"Accounts, passwords and user roles will be managed through Supabase Auth. Passwords and roles will not be stored in browser code."}</p><h3 style="margin:18px 0 10px">${esc(t("secH"))}</h3>${S.map(s=>`<div class="srow"><b style="flex:1">${esc(t(s[1]))}</b><label class="sw"><input type="checkbox" id="s_${s[0]}"${sec[s[0]]!==0?" checked":""}><i></i></label></div>`).join("")}<button class="btn" id="cs2">${esc(t("save"))}</button>`;
- $("#cs2").onclick=()=>{S.forEach(x=>{sec[x[0]]=$("#s_"+x[0]).checked?1:0});save("sec",sec);lg("l_sec");toast(t("saved"));render()}}
+ $("#dc").innerHTML=`<h3 style="margin:18px 0 10px">${esc(t("secH"))}</h3>${S.map(s=>`<div class="srow"><b style="flex:1">${esc(t(s[1]))}</b><label class="sw"><input type="checkbox" id="s_${s[0]}"${sec[s[0]]!==0?" checked":""}><i></i></label></div>`).join("")}<button class="btn" id="cs2">${esc(t("save"))}</button>`;
+ $("#cs2").onclick=()=>{S.forEach(x=>{sec[x[0]]=$("#s_"+x[0]).checked?1:0});save("sec",sec);lg("l_sec");toast(t("saved"));render()};pwBox()}
+/* password changes: super admin only (enforced again by the admin-accounts function) */
+async function pwBox(){const L=(a,e)=>lang=="ar"?a:e;
+$("#dc").insertAdjacentHTML("beforeend",`<div id="pwb"><h3 style="margin:26px 0 10px">${L("تغيير كلمات المرور","Change passwords")}</h3><label class="fl">${L("الحساب","Account")}</label><select id="pw_u"></select><div id="pw_cw"><label class="fl">${L("كلمة المرور الحالية","Current password")}</label><input type="password" id="pw_c" autocomplete="current-password"></div><label class="fl">${L("كلمة المرور الجديدة (12 حرفاً على الأقل)","New password (at least 12 characters)")}</label><input type="password" id="pw_n" autocomplete="new-password"><label class="fl">${L("تأكيد كلمة المرور الجديدة","Confirm new password")}</label><input type="password" id="pw_r" autocomplete="new-password"><button class="btn" id="pw_s">${L("تغيير كلمة المرور","Change password")}</button></div>`);
+const sel=$("#pw_u"),go=$("#pw_s"),own=()=>{$("#pw_cw").style.display=sel.value===me.id?"":"none"};
+try{const client=await initSupabase();const {data,error}=await client.from("admin_profiles").select("id,username").order("username");if(error)throw error;
+sel.innerHTML=data.map(x=>`<option value="${esc(x.id)}">${esc(x.username)}</option>`).join("");own()}catch(e){console.error(e);toast(L("تعذر تحميل الحسابات.","Could not load accounts."))}
+sel.onchange=own;
+go.onclick=async()=>{const id=sel.value,n=$("#pw_n").value,c=$("#pw_c").value;
+if(!id)return;if(n.length<12){toast(L("كلمة المرور قصيرة.","Password is too short."));return}if(n!==$("#pw_r").value){toast(L("كلمتا المرور غير متطابقتين.","Passwords do not match."));return}
+go.disabled=true;
+try{const client=await initSupabase();const {data,error}=await client.functions.invoke("admin-accounts",{body:{id,new_password:n,current_password:c}});if(error||!data?.success)throw error||new Error("FAILED");
+["#pw_c","#pw_n","#pw_r"].forEach(x=>$(x).value="");toast(L("تم تغيير كلمة المرور.","Password changed."))}
+catch(e){console.error(e);toast(L("لم تتغير كلمة المرور. تحقق من كلمة المرور الحالية.","Password not changed. Check the current password."),5000)}
+finally{go.disabled=false}}}
+
 /* scheduled publishing, videos, quote of the day */
 const vis=x=>!x.pub||x.pub<=Date.now();
 const pubVal=ms=>ms?new Date(ms-new Date(ms).getTimezoneOffset()*6e4).toISOString().slice(0,16):"";
@@ -749,7 +745,8 @@ $("#gf").onchange=e=>{const fs=[...e.target.files].slice(0,Math.max(0,40-gal.len
 if($("#gs"))$("#gs").onclick=()=>{$$("#dc [data-gc]").forEach(i=>{const g=gal.find(x=>x.id==i.dataset.gc);if(g)g["c"+i.dataset.l]=i.value});save("gal",gal);lg("l_galE");toast(t("saved"));render()}}
 /* visitors */
 const day=()=>new Date().toISOString().slice(0,10);
-let vstat=load("vstat",{vid:Math.random().toString(36).slice(2)+Date.now().toString(36),days:{},total:0});
+let vstat=load("vstat",{vid:crypto.randomUUID(),days:{},total:0});
+if(!/^[0-9a-f-]{36}$/i.test(vstat.vid||"")){vstat.vid=crypto.randomUUID();save("vstat",vstat)}
 function countVisit(){let first=true;try{first=!sessionStorage.getItem("vs");sessionStorage.setItem("vs","1")}catch(e){first=!mem.vs;mem.vs=1}
 if(first){vstat.total++;vstat.days[day()]=(vstat.days[day()]||0)+1;save("vstat",vstat)}
 /* Visitor persistence remains local until Supabase analytics tables are provisioned. */}
@@ -760,8 +757,8 @@ $("#dc").innerHTML=`<div class="vgrid">${[["vTot",s.total],["vUni",s.uniq],["vTo
 let lastY=0;addEventListener("scroll",()=>{const y=scrollY,m=$("#mn");m.classList.toggle("sc",y>30);if(m.classList.contains("open")&&Math.abs(y-lastY)>40)menu(false);lastY=y},{passive:true});
 /* dashboard actions */
 $("#dc").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
-if(a=="ok"){const r=reqs.find(x=>x.id==id);if(r){r.ok=!r.ok;save("reqs",reqs);lg("l_reqS",r.n);drawDash()}}
-else if(a=="delR")cf(b,()=>{const r=reqs.find(x=>x.id==id);reqs=reqs.filter(x=>x.id!=id);save("reqs",reqs);lg("l_reqD",r?r.n:"");drawDash()});
+if(a=="ok"){const r=reqs.find(x=>x.id==id);if(r)writeReq(q=>q.update({status:r.ok?"new":"completed",handled_by:r.ok?null:me.id,handled_at:r.ok?null:new Date().toISOString()}).eq("id",id)).then(y=>{if(y){r.ok=!r.ok;lg("l_reqS",r.n);rReq()}})}
+else if(a=="delR")cf(b,()=>{const r=reqs.find(x=>x.id==id);writeReq(q=>q.delete().eq("id",id)).then(y=>{if(y){reqs=reqs.filter(x=>x.id!=id);lg("l_reqD",r?r.n:"");rReq()}})});
 else if(a=="edA"){ed.a=+id;wimg=(arts.find(x=>x.id==id).imgs||[]).slice();drawDash();scrollTo(0,0)}
 else if(a=="delA")cf(b,()=>{const r=arts.find(x=>x.id==id);arts=arts.filter(x=>x.id!=id);save("arts",arts);lg("l_artD",r?L2(r,"t"):"");toast(t("deleted"));render()});
 else if(a=="edE"){ed.e=+id;wimg=(evs.find(x=>x.id==id).imgs||[]).slice();drawDash();scrollTo(0,0)}
@@ -780,37 +777,21 @@ else if(a=="tgN"){const r=news.find(x=>x.id==id);if(r){r.on=!r.on;nPut(r);lg("l_
 else if(a=="delQ")cf(b,()=>{regs=regs.filter(x=>x.id!=id);save("evregs",regs);lg("l_regD");drawDash();drawEvs();obs()});
 else if(a=="rmImg"){wimg.splice(+id,1);thumbs()}
 else if(a=="cancel"){ed={a:null,e:null};wimg=[];drawDash()}});
+const openedOnDash=location.hash==="#dashboard";
 menu(false);render();route();countVisit();
-async function restoreAdminSession(){
+async function restoreAdminSession(wantDash){
  try{
   const client=await initSupabase();
   const {data,error}=await client.auth.getSession();
   if(error||!data?.session)return;
-  const {data:userData,error:userError}=await client.auth.getUser();
-  if(userError||!userData?.user){await client.auth.signOut();return}
-  const user=userData.user;
-  const {data:profile,error:profileError}=await client
-   .from("admin_profiles")
-   .select("username,full_name,role,is_active")
-   .eq("id",user.id)
-   .maybeSingle();
-  if(profileError||!profile||profile.is_active!==true||!["super_admin","admin"].includes(profile.role)){
-   await client.auth.signOut();
-   return;
-  }
-  me={
-   u:profile.username||profile.full_name||"admin",
-   name:profile.full_name||"",
-   role:profile.role==="super_admin"?"super":"admin",
-   id:user.id
-  };
-  if(location.hash==="#dashboard")route();
-  else{$("#ave").style.display="grid"}
+  await loadAdminProfile(client);
+  if(wantDash){$("#lm").classList.remove("on");location.hash="dashboard"}
+  route();
  }catch(error){
   console.warn("Supabase session restore skipped:",error);
  }
 }
-void restoreAdminSession();
+void restoreAdminSession(openedOnDash);
 /* animated wavy laser background */
 (function(){const c=$("#bg"),x=c.getContext("2d"),D=Math.min(devicePixelRatio||1,2),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let W,H,tm=0;
 function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener("resize",rs);
